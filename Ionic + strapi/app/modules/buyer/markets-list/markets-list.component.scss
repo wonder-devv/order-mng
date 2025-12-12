@@ -1,0 +1,22 @@
+:host{
+  background: var(--color-milk);
+
+  .line{
+    display: flex; width: 100%; align-items: center;
+    justify-content: space-between;
+    app-search{
+      margin-left: 6px;
+    }
+  }
+
+  .wrap{
+    height: 100%; padding-top: 40px; padding-bottom: 66px;
+    h3{
+      font-family: var(--font-monoserrat);
+      font-style: normal; font-weight: 600;
+      font-size: 14px; line-height: 23px;
+      text-transform: uppercase; margin-bottom: 12px;
+      color: var(--color-violet);
+    }
+  }
+}

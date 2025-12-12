@@ -1,0 +1,28 @@
+<app-header class="red">
+  <div class="line">
+    <ion-back-button defaultHref="/profile" mode="md" class="myBack" icon="assets/img/svg/back.svg"></ion-back-button>
+    <h2>Help</h2>
+    <app-menu></app-menu>
+  </div>
+</app-header>
+
+<div class="wrap">
+  <ng-template [ngIf]="!isSupport && !isFaq">
+    <p class="title c">Which type of help do you need?</p>
+
+    <div class="line" routerLink="/profile/faq">FAQ</div>
+    <div class="line" (click)="openContactSupport()">Contact Support</div>
+  </ng-template>
+
+  <ng-template [ngIf]="isSupport">
+    <p class="title">Info</p>
+    <ion-select class="mySelect" placeholder="Choose your question" interface="action-sheet" mode="md" (ionChange)="select()">
+      <ion-select-option value="1">Problem with order</ion-select-option>
+      <ion-select-option value="2">Problem with app</ion-select-option>
+      <ion-select-option value="3">Problem with payment</ion-select-option>
+      <ion-select-option value="4">How to become a partner</ion-select-option>
+      <ion-select-option value="5">How to become a picker</ion-select-option>
+      <ion-select-option value="6">Other</ion-select-option>
+    </ion-select>
+  </ng-template>
+</div>

@@ -1,0 +1,30 @@
+:host{
+  background: var(--color-milk);
+
+  .location{
+    font-family: var(--font-monoserrat); font-style: normal;
+    font-weight: normal; font-size: 12px; line-height: 15px;
+    text-align: center; color: var(--color-violet); padding: 6px 23px 7px 34px;
+    background: rgba(255, 255, 255, 0.3); border-radius: 37px;
+    margin: 0 auto;
+  }
+
+  .wrap{
+    height: 100%; padding-top: 45px; padding-bottom: 32px;
+    .date{
+      font-family: var(--font-panton); font-style: normal;
+      font-weight: 800; font-size: 11px; line-height: 18px;
+      text-transform: uppercase; color: #1A1A18; margin: 0 auto 14px auto;
+    }
+    .list{
+      p{
+        font-family: var(--font-monoserrat); font-style: normal;
+        font-weight: 700; font-size: 14px; line-height: 23px;
+        color: var(--color-black); margin-bottom: 14px;
+      }
+      app-order{
+        margin-bottom: 10px;
+      }
+    }
+  }
+}

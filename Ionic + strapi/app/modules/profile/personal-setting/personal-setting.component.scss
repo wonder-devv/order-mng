@@ -1,0 +1,80 @@
+:host{
+  background: var(--color-milk);
+
+  .line{
+    display: flex; width: 100%; align-items: flex-start; justify-content: space-between;
+    h2{
+      font-family: var(--font-panton);
+      font-style: normal;
+      font-weight: bold;
+      font-size: 24px;
+      line-height: 35px;
+      color: var(--color-white);
+      width: 100%; margin: 0 20px;
+    }
+    app-menu{margin-top: 4px;}
+  }
+
+  .wrap{
+    height: 100%; padding-bottom: 32px;
+    padding-top: 45px;
+    >p{
+      font-family: var(--font-monoserrat);
+      font-style: normal;
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 23px;
+      text-transform: uppercase;
+      color: var(--color-violet);
+      margin-bottom: 10px;
+    }
+    button{
+      border: none; outline: none; box-shadow: none; background: none;
+      font-family: var(--font-panton);
+      font-style: normal;
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 14px;
+      text-align: center;
+      text-transform: uppercase;
+      color: var(--color-red);
+    }
+    .group{
+      display: flex; margin-bottom: 24px;
+      .img{
+        height: 110px; width: 110px; border-radius: 110px; overflow: hidden;
+        margin-right: 5px; min-width: 110px; background: #e1e1e1;
+        .img-bg{
+          background-size: cover; background-repeat: no-repeat; background-position: center;
+          width: 100%; height: 100%;
+        }
+      }
+      .img-box{
+        position: relative; overflow: hidden; margin-bottom: 14px;
+        app-upload{
+          display: flex; position: absolute; top: 0;
+          left: 0; opacity: 0;
+        }
+      }
+      >div{
+        display: flex; flex-direction: column; width: 100%;
+        align-items: center; justify-content: center;
+        ion-button{
+          height: 28px; max-width: 165px;
+        }
+      }
+    }
+    input{
+      display: flex; margin-bottom: 14px;
+    }
+    .btn-group{
+      margin-top: auto; display: flex; width: 100%;
+      ion-button{
+        width: 100%;
+      }
+      button{
+        margin-left: 32px; margin-right: 15px;
+      }
+    }
+  }
+}

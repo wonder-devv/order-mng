@@ -1,0 +1,46 @@
+<app-header class="red">
+  <div class="line">
+    <ion-back-button defaultHref="/profile" mode="md" class="myBack" icon="assets/img/svg/back.svg"></ion-back-button>
+    <h2>Personal settings</h2>
+    <app-menu></app-menu>
+  </div>
+</app-header>
+
+<form class="wrap" [formGroup]="form" (ngSubmit)="onSubmit()" *ngIf="form">
+  <div class="group">
+    <div class="img">
+      <img src="assets/img/unnamed.png" alt="profile" *ngIf="!user?.profile_image">
+      <div class="img-bg" [style]="'background-image: url(' + apiUrl + user.profile_image.url + ')'"
+           *ngIf="user?.profile_image"></div>
+    </div>
+    <div>
+      <div class="img-box">
+        <ion-button class="myButton violet" type="button">Change profile image</ion-button>
+        <app-upload label="Upload your ID or passport" (file)="user.profile_image = $event[0]"
+                    ></app-upload>
+      </div>
+      <button type="button">Delete image</button>
+    </div>
+  </div>
+
+  <p>First Name</p>
+  <input formControlName="firstName" placeholder="Enter first name"
+         class="myInput yellow" [ngClass]="{ 'error': submitted && f.firstName.errors }">
+
+  <p>Last Name</p>
+  <input formControlName="lastName" placeholder="Enter last name"
+         class="myInput yellow" [ngClass]="{ 'error': submitted && f.lastName.errors }">
+
+  <p>Mobile Phone</p>
+  <input formControlName="phone" placeholder="000 0000 0000 00"
+         class="myInput yellow" [ngClass]="{ 'error': submitted && f.phone.errors }">
+
+  <p>Email</p>
+  <input formControlName="email" placeholder="mail@example.com" type="email"
+         class="myInput yellow" [ngClass]="{ 'error': submitted && f.email.errors }">
+
+  <div class="btn-group">
+    <ion-button class="myButton violet" type="submit">Save</ion-button>
+    <button type="button">Cancel</button>
+  </div>
+</form>

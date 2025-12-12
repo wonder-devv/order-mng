@@ -1,0 +1,36 @@
+<form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="wrap" *ngIf="role && loginForm">
+  <div class="group">
+    <ion-back-button defaultHref="preparation/role" mode="md" class="myBack orange"
+                     icon="assets/img/svg/arrow_back.svg">
+    </ion-back-button>
+    <h4 *ngIf="role === 'picker'">Login as picker</h4>
+    <h4 *ngIf="role === 'volunteer'">Login as volunteer</h4>
+    <h4 *ngIf="!isSocialMember && role === 'buyer'">Login as a usual customer</h4>
+    <h4 *ngIf="isSocialMember && role === 'buyer'">Login as a social member</h4>
+  </div>
+
+  <p>Email</p>
+  <input name="email" type="email" placeholder="example@email.com" formControlName="email"
+         class="myInput yellow" [ngClass]="{ 'error': submitted && f.email.errors }">
+  <span class="err-text" *ngIf="submitted && f.email.errors">Email is missing or wrong format</span>
+
+  <p>Password</p>
+  <input name="password" type="password" placeholder="more 8 letter" formControlName="password"
+         class="myInput yellow" [ngClass]="{ 'error': submitted && f.password.errors }">
+  <span class="err-text" *ngIf="submitted && f.password.errors">
+    please choose at least 8 characters including numbers and special symbols
+  </span>
+
+  <a>Forgot password?</a>
+
+  <ion-button class="myButton violet" type="submit">Login</ion-button>
+  <ion-button *ngIf="!isSocialMember" class="myButton yellow" routerLink="../create-account" type="button">
+    Create {{role}} account
+  </ion-button>
+  <ion-button class="myButton yellow" routerLink="../create-account" type="button"
+              *ngIf="isSocialMember && role === 'buyer'">
+    Create social member account
+  </ion-button>
+
+  <p class="last">Just one step to your account</p>
+</form>

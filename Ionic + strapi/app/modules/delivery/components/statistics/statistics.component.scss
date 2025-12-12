@@ -1,0 +1,35 @@
+:host{
+  display: flex; margin-bottom: 24px;
+  .box{
+    display: flex; flex-direction: column; padding: 18px 16px; margin-right: 10px;
+    justify-content: space-between; background: var(--color-green); border-radius: 3px;
+    width: 100%;
+    p{
+      font-family: var(--font-monoserrat); display: flex; align-items: center;
+      font-style: normal; font-weight: 600;
+      font-size: 14px; line-height: 23px; margin-bottom: 10px;
+      text-transform: uppercase; color: var(--color-white);
+      &:last-child{
+        margin-bottom: 0;
+      }
+      span{
+        font-family: var(--font-panton);
+        font-style: normal;
+        font-weight: 600;
+        font-size: 12px;
+        line-height: 14px;
+        text-align: right;
+        text-transform: uppercase;
+        color: var(--color-white);
+        margin-left: auto;
+      }
+    }
+
+  }
+
+  .el{
+    height: 100%; background: var(--color-white); display: flex;
+    align-items: center; justify-content: center; border: 1px solid var(--color-violet);
+    box-sizing: border-box; border-radius: 3px; min-width: 47px;
+  }
+}

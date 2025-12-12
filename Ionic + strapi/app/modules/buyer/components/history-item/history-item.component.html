@@ -1,0 +1,26 @@
+<ng-container *ngIf="data">
+  <div class="root">
+    <p>{{data.created_at | date: 'dd/MM/yyyy'}}</p>
+    <span class="performing" *ngIf="data.status === 'opened'">Search for a picker</span>
+    <span class="performing" *ngIf="data.status === 'progress'">Order is performing</span>
+    <span class="performing" *ngIf="data.status === 'finished'">Order completed</span>
+    <span class="performing" *ngIf="data.status === 'canceled'">Order canceled</span>
+  </div>
+
+  <div class="line">
+    <p *ngIf="productsList.length">{{productsList[0].market.title}}</p>
+    <span>Order number - {{data.id}}</span>
+  </div>
+
+  <div class="price">
+    <p>Total</p>
+    <span>{{data.total_price}} CHF</span>
+  </div>
+  <!--<p class="box">-->
+    <!--2 suits and 1 coat-->
+  <!--</p>-->
+  <div class="btn-group">
+    <ion-button class="myButton violet">{{data.status === 'finished' ? 'Details' : 'Track order'}}</ion-button>
+    <button>{{data.status === 'finished' ? 'Report and issue' : 'Cancel order'}}</button>
+  </div>
+</ng-container>

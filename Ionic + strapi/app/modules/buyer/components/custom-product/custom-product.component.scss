@@ -1,0 +1,33 @@
+:host{
+  display: flex; flex-direction: column; margin-bottom: 24px;
+  .line{
+    display: flex; width: 100%; align-items: center; justify-content: space-between; margin-bottom: 10px;
+    .input{
+      position: relative; width: 100%; margin-right: 13px;
+      img{
+        filter: brightness(0) saturate(100%) invert(71%) sepia(0%) saturate(11%) hue-rotate(357deg) brightness(86%) contrast(84%);;
+        position: absolute; top: 10px; right: 17px; opacity: .5;
+      }
+    }
+    .controls{
+      display: flex; justify-content: space-between; margin-right: 10px; align-items: center;
+      .minus, .plus{
+        width: 24px; height: 24px; border-radius: 3px; display: flex; align-items: center;
+        justify-content: center;
+      }
+      .minus{background: var(--color-red);}
+      .plus{background: var(--color-green);}
+      span{
+        font-family: var(--font-panton);
+        font-style: normal;
+        font-weight: 600;
+        font-size: 12px;
+        line-height: 14px;
+        text-align: center;
+        text-transform: uppercase;
+        color: #1A1A18;
+        margin: 0 9px;
+      }
+    }
+  }
+}

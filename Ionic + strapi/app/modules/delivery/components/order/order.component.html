@@ -1,0 +1,20 @@
+<div class="date">
+  <p>№{{ dataSourse.id }}</p>
+  <p>{{ dataSourse.created_at | date:'dd.MM.yyyy' }}</p>
+</div>
+
+<div class="data">
+  <p>{{ market }}</p>
+  <span *ngIf="dataSourse.delivery_time === 'ASAP'">{{ dataSourse.delivery_time }}</span>
+  <span class="deffered" *ngIf="dataSourse.delivery_time !== 'ASAP'"> Deffered on {{ dataSourse.delivery_time | date:'dd.MM.yyyy hh:mm' }}</span>
+</div>
+
+<div class="line">
+  <p>{{ quantityItems }} items for {{ dataSourse.total_price | number:'1.2' }} CHF</p>
+  <p *ngIf="isShownTips"><img src="assets/img/svg/price.svg" alt="price">{{ dataSourse.tips | number:'1.2' }} CHF</p>
+</div>
+
+<div class="btn-group">
+  <ion-button class="myButton violet" (click)="onTakeOrder()">Take</ion-button>
+  <button (click)="onDetails()">Details</button>
+</div>

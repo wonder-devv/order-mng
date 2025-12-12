@@ -1,0 +1,44 @@
+:host{
+  display: block; margin-bottom: 10px;
+}
+
+p{
+  font-family: var(--font-monoserrat);
+  font-style: normal; font-weight: 600;
+  font-size: 14px; line-height: 23px;
+  color: var(--color-black); margin-bottom: 14px;
+}
+.map{
+  width: 100%;  min-height: 225px; position: relative; margin-bottom: 20px;
+  img{
+    position: absolute; width: 100vw; height: auto; max-height: 225px;
+    top: 0; left: -25px; max-width: 100vw;
+  }
+}
+a{
+  display: flex; align-items: center;
+  font-family: var(--font-monoserrat);
+  font-style: normal;
+  font-weight: 600;
+  font-size: 11px;
+  line-height: 13px;
+  text-align: right;
+  color: #1A1A18;
+  margin-bottom: 45px;
+  margin-left: auto;
+}
+.btn-group{
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; margin-bottom: 20px;
+  ion-button{
+    width: 100%;
+  }
+  button{
+    margin-top: 14px; border: none; outline: none; background: none;
+    font-family: var(--font-panton);
+    font-style: normal; font-weight: 600;
+    font-size: 12px; line-height: 14px;
+    text-align: center; text-transform: uppercase;
+    color: var(--color-red); min-height: 44px; display: flex; align-items: center;
+  }
+}

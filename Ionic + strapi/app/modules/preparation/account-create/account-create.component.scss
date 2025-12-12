@@ -1,0 +1,117 @@
+:host{
+  background: var(--color-milk); overflow: auto;
+  min-height: 100vh;
+  &:before{
+    content: ''; width: 100%; position: absolute; top: 0; left: 0; z-index: -4;
+    background: url("../../../../assets/img/bg/logo-bg-yellow.svg");  height: 621px;
+    background-size: cover;
+  }
+}
+.wrap {
+  padding-top: 9vh;
+
+  h4{
+    font-family: var(--font-monoserrat);
+    font-style: normal;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 23px;
+    text-align: center;
+    color: var(--color-black);
+    margin-bottom: 32px;
+  }
+
+  p{
+    font-family: var(--font-monoserrat);
+    font-style: normal;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 23px;
+    text-transform: uppercase;
+    color: var(--color-violet);
+    margin-bottom: 10px;
+    span{
+      margin-left: 10px;
+      font-family: var(--font-panton);
+      font-style: normal;
+      font-weight: bold;
+      font-size: 11px;
+      line-height: 18px;
+      text-transform: uppercase;
+      color: #C9C9C9;
+    }
+  }
+
+  .err-text{
+    font-family: var(--font-monoserrat);
+    font-style: normal;
+    font-weight: 400;
+    font-size: 12px;
+    text-transform: lowercase;
+    color: var(--color-red);
+    margin-bottom: 14px;
+    margin-top: -12px;
+  }
+
+  input{
+    margin-bottom: 14px; display: flex;
+  }
+  ion-select{
+    margin-bottom: 14px;
+  }
+  .group{
+    display: flex; min-height: 87px; position: static;
+    >div:first-child{
+      margin-right: 10px;
+    }
+    >div{
+      display: flex; flex-direction: column; min-height: 87px; position: static;
+    }
+  }
+
+  app-upload{
+    margin-bottom: 17px;
+  }
+
+  ion-item{
+    min-height: 20px; display: flex; align-items: center; padding: 0 20px; max-height: 24px;
+    background: none; --padding-start: 0; --background: none; --border-color: transparent; margin-bottom: 10px;
+    ion-checkbox{
+      margin: 0 16px 0 0;
+    }
+    ion-label{
+      font-family: var(--font-monoserrat);
+      font-style: normal;
+      font-weight: normal;
+      font-size: 12px;
+      line-height: 15px;
+      color: var(--color-black);
+      margin: 0;
+    }
+  }
+
+  ion-button{
+    margin-top: 27px; margin-bottom: 10px;
+  }
+
+  .last{
+    font-family: var(--font-monoserrat);
+    font-style: normal;
+    font-weight: normal;
+    font-size: 12px;
+    line-height: 15px;
+    text-align: center;
+    color: #C6C6C6;
+    margin-bottom: 67px;
+    text-transform: none;
+    a{
+      margin-left: 6px;
+      font-family: var(--font-monoserrat);
+      font-style: normal;
+      font-weight: 600;
+      font-size: 11px;
+      line-height: 13px;
+      color: var(--color-blue);
+    }
+  }
+}

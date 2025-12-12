@@ -1,0 +1,80 @@
+:host{
+  background: var(--color-milk);
+
+  app-header .line{
+    display: flex; width: 100%; align-items: flex-start; justify-content: space-around;
+    h2{
+      font-family: var(--font-panton);
+      font-style: normal;
+      font-weight: bold;
+      font-size: 24px;
+      line-height: 35px;
+      color: var(--color-white);
+      margin: 0 20px; width: 100%;
+    }
+    app-menu{margin-top: 4px;}
+  }
+
+  .wrap{
+    height: 100%; padding-top: 45px; padding-bottom: 50px;
+    >p{
+      font-family: var(--font-monoserrat);
+      font-style: normal;
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 23px;
+      text-transform: uppercase;
+      color: var(--color-violet);
+      margin-bottom: 10px; margin-top: 4px;
+    }
+
+    .box{
+      display: flex; flex-direction: column; border: 1px solid var(--color-violet);
+      border-radius: 3px; padding: 15px 16px 17px 16px; margin-bottom: 10px;
+      span{
+        &:first-child{
+          font-family: var(--font-panton);
+          font-style: normal; margin-bottom: 10px;
+          font-weight: bold;
+          font-size: 11px;
+          line-height: 13px;
+          color: var(--color-blue);
+          span{
+            margin-bottom: 0; margin-left: 2px;
+          }
+        }
+        &:last-child{
+          font-family: var(--font-monoserrat);
+          font-style: normal;
+          font-weight: normal;
+          font-size: 12px;
+          line-height: 15px;
+          color: #C6C6C6;
+        }
+      }
+      p{
+        display: flex; width: 100%; align-items: center;
+        font-family: var(--font-monoserrat); font-style: normal;
+        font-weight: normal; margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 15px;
+        color: var(--color-black);
+        img{
+          margin-left: auto;
+        }
+      }
+
+      &.add{
+        border: none; margin: 0 auto;
+        p{
+          color: var(--color-blue);
+          img{
+            margin-left: inherit;
+            filter: brightness(0) saturate(100%)
+            invert(13%) sepia(94%) saturate(3361%) hue-rotate(219deg) brightness(86%) contrast(107%);
+          }
+        }
+      }
+    }
+  }
+}

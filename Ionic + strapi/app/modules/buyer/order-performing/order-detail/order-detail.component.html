@@ -1,0 +1,58 @@
+<div class="draggable" [ngClass]="{'active': opened}">
+  <p class="title">Order Details</p>
+</div>
+
+<div class="content">
+  <div class="root">
+    <p class="title">Migros</p>
+    <span>15 March 19:27</span>
+  </div>
+
+  <div>
+    <p class="line">From: Market ABC, marktstreet 12, 8002</p>
+    <p class="line">To: YOUR HOME - Max Muster, Teststreet 1</p>
+  </div>
+
+  <p class="title">Shopping list</p>
+  <app-order-item showOnly="true"></app-order-item>
+
+  <p class="title">Delivery time</p>
+  <div>
+    <p class="line">ASAP</p>
+  </div>
+
+  <div>
+    <p class="line"><img src="assets/img/svg/mastercard.svg" alt="mastercard">1234 5678 9012 3456</p>
+  </div>
+
+  <div class="info">
+    <div>
+      <p>Order number</p>
+      <p>15</p>
+    </div>
+    <div>
+      <p>Order summary</p>
+      <p>10.00 CHF</p>
+    </div>
+    <div>
+      <p>Fee</p>
+      <p>10.00 CHF</p>
+    </div>
+    <div>
+      <p>Tips</p>
+      <p>10.00 CHF</p>
+    </div>
+    <div>
+      <p>Deposit (not listed products)</p>
+      <p>130.00 CHF</p>
+    </div>
+  </div>
+
+  <p class="total">The final cost will be determined after the delivery.
+    If the price will be higher than expected, picker will contact you.</p>
+
+  <div class="btn-group">
+    <ion-button class="myButton violet">CLOSE</ion-button>
+    <button>Delete order</button>
+  </div>
+</div>

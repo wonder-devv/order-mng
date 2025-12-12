@@ -1,0 +1,48 @@
+<app-header class="blue">
+  <div class="line">
+    <ion-back-button defaultHref="/buyer" mode="md" class="myBack" icon="assets/img/svg/close-white.svg"></ion-back-button>
+    <h3>Order is performing</h3>
+    <app-rules-modal></app-rules-modal>
+  </div>
+</app-header>
+
+<div class="wrap">
+  <div class="root">
+    <p>MIGROS</p>
+    <span>15 March 19:27</span>
+  </div>
+
+  <!--TODO use lib-->
+  <div class="img">
+    <img src="assets/img/map.png" alt="map">
+  </div>
+
+  <p>Your picker</p>
+  <app-picker-note></app-picker-note>
+
+
+  <ul>
+    <li class="active">
+      <span>16:25</span>
+      <p>Order accepted</p>
+    </li>
+    <li>
+      <span>- -:- -</span>
+      <p>Picker took order</p>
+    </li>
+    <li>
+      <span>- -:- -</span>
+      <p>Picker shopping your items</p>
+    </li>
+    <li>
+      <span>- -:- -</span>
+      <p>Delivering </p>
+    </li>
+    <li>
+      <span>- -:- -</span>
+      <p>Order delivered</p>
+    </li>
+  </ul>
+</div>
+
+<app-order-detail></app-order-detail>

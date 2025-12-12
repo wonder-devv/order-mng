@@ -1,0 +1,42 @@
+<div class="burger" (click)="menuOpened = !menuOpened">
+  <img src="assets/img/svg/burger.svg" alt="burger">
+</div>
+
+<div class="content" [ngClass]="{'closed': !menuOpened}">
+  <div class="close" (click)="menuOpened = false">
+    <img src="assets/img/svg/close.svg" alt="close">
+  </div>
+
+  <ul>
+    <li class="partners" routerLink="/buyer/market-list">
+      <img src="assets/img/menu/star.svg" alt="star">
+      <p>partners</p>
+    </li>
+
+    <li [ngClass]="{'active' : openedElement === i + 1}"
+        *ngFor="let item of menuData; let i = index">
+      <div class="data" (click)="toggleMenu(i)">
+        <img [src]="item.img" alt="iconMenu">
+        <p>{{item.title}}</p>
+        <div class="controls"  *ngIf="item.list.length">
+          <img src="assets/img/svg/plus.svg" alt="plus">
+          <img src="assets/img/svg/minus.svg" alt="minus">
+        </div>
+      </div>
+      <div class="list" *ngIf="item.list.length">
+        <a *ngFor="let value of item.list"
+           [routerLink]="'/buyer/category/' + item.id + '/' + value.id"
+        >{{value.title}}</a>
+      </div>
+    </li>
+
+    <li class="empty" routerLink="/buyer/anywhere/pick_up">
+      <img src="assets/img/category/delivery.png" alt="star">
+      <p>Just pick up</p>
+    </li>
+    <li class="empty" routerLink="/buyer/anywhere">
+      <img src="assets/img/category/search.png" alt="star">
+      <p>Anything</p>
+    </li>
+  </ul>
+</div>

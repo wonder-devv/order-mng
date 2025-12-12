@@ -1,0 +1,21 @@
+:host{
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--color-white); border: 1px solid var(--color-violet);
+  box-sizing: border-box; border-radius: 3px; padding: 10px 24px 10px 16px;
+  >img{
+    height: 55px;  width: 55px; border-radius: 55px; margin-right: 16px;
+  }
+  p{
+    font-family: var(--font-monoserrat);
+    font-style: normal; font-weight: normal;
+    font-size: 12px; line-height: 15px;
+    color: var(--color-black); width: 100%;
+  }
+  .icons{
+    display: flex; justify-content: space-between;
+    align-items: center; min-width: 72px;
+    img{
+      filter: brightness(0) saturate(100%) invert(46%) sepia(74%) saturate(428%) hue-rotate(57deg) brightness(98%) contrast(88%);
+    }
+  }
+}

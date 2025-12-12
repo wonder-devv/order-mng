@@ -1,0 +1,33 @@
+:host{
+  background: var(--color-milk);
+
+  .line{
+    display: flex; width: 100%; align-items: center;
+    justify-content: space-between;
+    app-search{
+      margin-left: 6px;
+    }
+  }
+
+  .wrap{
+    height: 100%; padding-top: 40px; padding-bottom: 66px;
+    .list, .products{
+      margin-bottom: 15px;
+    }
+    h3{
+      font-family: var(--font-monoserrat);
+      font-style: normal;
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 23px;
+      text-transform: uppercase;
+      color: var(--color-violet);
+      margin-bottom: 15px;
+    }
+
+    .buy{
+      position: fixed; bottom: 29px; left: 15px;
+      width: calc(100% - 30px);
+    }
+  }
+}

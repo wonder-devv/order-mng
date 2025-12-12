@@ -1,0 +1,25 @@
+button{
+  outline: none; border: none;
+  border-radius: 3px;
+  font-family: var(--font-panton);
+  font-style: normal;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 14px;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--color-white);
+  width: 100%;
+  padding: 15px 20px;
+  box-sizing: border-box;
+
+  &.yellow{
+    background: var(--color-yellow);
+  }
+  &.green{
+    background: var(--color-green);
+  }
+  &.violet{
+    background: var(--color-violet);
+  }
+}

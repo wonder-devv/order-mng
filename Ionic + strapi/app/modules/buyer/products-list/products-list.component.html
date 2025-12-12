@@ -1,0 +1,23 @@
+<app-header>
+  <div class="line">
+    <ion-back-button defaultHref="/buyer" mode="md" class="myBack" icon="assets/img/svg/back.svg"></ion-back-button>
+    <app-search></app-search>
+  </div>
+</app-header>
+
+<div class="wrap">
+
+  <h3 *ngIf="subcategory">Products for category "{{subcategory}}"</h3>
+
+  <div class="products" *ngIf="products">
+    <app-order-item *ngFor="let product of products" [data]="product" [isPartnerImage]="true"
+                    (countData)="productsSelect($event)"></app-order-item>
+  </div>
+
+
+  <ion-button class="myButton violet buy" type="button" *ngIf="selectedProducts.length"
+              (click)="toMarketLocation()">
+    {{selectedProducts.length}} Orders for {{totalPrice}} {{products[0].currency}}
+  </ion-button>
+
+</div>

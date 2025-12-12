@@ -1,0 +1,17 @@
+<div class="line" *ngFor="let product of products">
+  <div class="input">
+    <input type="text" class="myInput yellow" placeholder="custom product"
+           [name]="product.id" (input)="onInputChange(product.id, $event.target.value)">
+    <img src="assets/img/svg/camera.svg" alt="camera">
+  </div>
+
+  <div class="controls">
+    <div class="minus"><img src="assets/img/svg/minus.svg" alt="minus" (click)="minus(product.id)"></div>
+    <span>{{product.count}}</span>
+    <div class="plus"><img src="assets/img/svg/plus.svg" alt="plus" (click)="plus(product.id)"></div>
+  </div>
+
+  <img src="assets/img/svg/trash.svg" alt="trash" (click)="delete(product.id)">
+</div>
+
+<ion-button class="myButton blue" (click)="addOrder()">ADD MORE</ion-button>

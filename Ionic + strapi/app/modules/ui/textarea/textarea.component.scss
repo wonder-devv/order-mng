@@ -1,0 +1,20 @@
+textarea{
+  background: var(--color-white); border: 1px solid #EFEFEF;
+  box-sizing: border-box; border-radius: 3px; padding: 14px 16px;
+  width: 100%; min-height: 189px; outline: none; resize: none;
+  font-family: var(--font-monoserrat);
+  font-style: normal;
+  font-weight: normal;
+  font-size: 12px;
+  line-height: 15px;
+  color: var(--color-black);
+  &::placeholder{
+    color: #C6C6C6;
+  }
+}
+
+:host(.yellow) {
+  textarea{
+    border-color: var(--color-yellow);
+  }
+}

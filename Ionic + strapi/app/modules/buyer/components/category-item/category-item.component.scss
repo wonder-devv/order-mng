@@ -1,0 +1,34 @@
+a{
+  display: flex; justify-content: space-between;
+  align-items: center; min-height: 65px;
+  padding: 0 17px 0 11px;
+  background: #FFFFFF;
+  border: 1px solid var(--color-violet);
+  border-radius: 3px; margin-bottom: 10px;
+  text-decoration: none;
+  img:first-child{
+    margin-right: 26px; max-width: 52px; width: 52px; height: auto;
+  }
+  p{
+    font-family: var(--font-monoserrat);
+    font-style: normal;
+    font-weight: normal;
+    font-size: 12px;
+    line-height: 15px;
+    text-transform: uppercase;
+    color: var(--color-black);
+    width: 100%;
+    display: flex; align-items: center;
+    span{
+      font-family: var(--font-panton);
+      font-style: normal;
+      font-weight: bold;
+      font-size: 11px;
+      line-height: 18px;
+      text-align: right;
+      text-transform: uppercase;
+      color: var(--color-violet); margin-left: auto;
+      margin-right: 16px;
+    }
+  }
+}

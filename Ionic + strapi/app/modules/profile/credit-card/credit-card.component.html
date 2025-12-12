@@ -1,0 +1,27 @@
+<app-header class="red">
+  <div class="line">
+    <ion-back-button defaultHref="/profile" mode="md" class="myBack" icon="assets/img/svg/back.svg"></ion-back-button>
+    <h2>Credit cards</h2>
+    <app-menu></app-menu>
+  </div>
+</app-header>
+
+<div class="wrap">
+  <p>Current payment card</p>
+  <div class="line" routerLink="/profile/card-edit">
+    <img src="assets/img/svg/mastercard.svg" alt="mastercard">
+    <p>•••• •••• •••• 3456</p>
+  </div>
+
+  <p>Mobile phone</p>
+  <div class="line" routerLink="/profile/card-edit">
+    <img src="assets/img/svg/visa.svg" alt="visa">
+    <p>•••• •••• •••• 3456</p>
+  </div>
+  <div class="line" routerLink="/profile/card-edit">
+    <img src="assets/img/svg/visa.svg" alt="visa">
+    <p>•••• •••• •••• 3456</p>
+  </div>
+
+  <div class="add" routerLink="/profile/card-edit">+ Add new credit card</div>
+</div>

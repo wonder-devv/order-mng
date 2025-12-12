@@ -1,0 +1,8 @@
+<img [src]="avatar" alt="man">
+
+<p>{{ clientName }}</p>
+
+<div class="icons" *ngIf="!noControls">
+    <img src="assets/img/svg/chat.svg" alt="chat" routerLink="/delivery/chat">
+    <img src="assets/img/svg/phone.svg" alt="phone" (click)="onCall()">
+</div>

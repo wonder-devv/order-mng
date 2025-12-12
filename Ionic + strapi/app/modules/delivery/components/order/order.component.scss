@@ -1,0 +1,86 @@
+:host{
+  display: flex; flex-direction: column; width: 100%; box-sizing: border-box;
+  background: var(--color-white); border: 1px solid #EFEFEF;
+  border-radius: 3px; padding: 20px 18px 18px 16px;
+
+  .date{
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 10px;
+    p{
+      font-family: var(--font-panton);
+      font-style: normal;
+      font-weight: bold;
+      font-size: 11px;
+      line-height: 18px;
+      text-transform: uppercase;
+      color: #C9C9C9;
+    }
+  }
+  .data{
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 13px;
+    p{
+      font-family: var(--font-panton);
+      font-style: normal;
+      font-weight: 800;
+      font-size: 11px;
+      line-height: 18px;
+      text-transform: uppercase;
+      color: var(--color-violet);
+    }
+    span{
+      font-family: var(--font-panton); font-style: normal;
+      font-weight: bold; font-size: 11px; line-height: 13px;
+      text-align: center; color: var(--color-white); padding: 3px 20px 2px 20px;
+      border-radius: 9px; background: var(--color-green);
+    }
+    .deffered {
+      border-radius: 9px; background: var(--color-blue);
+    }
+  }
+
+  .line{
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 21px;
+    p:first-child{
+      font-family: var(--font-monoserrat);
+      font-style: normal;
+      font-weight: normal;
+      font-size: 12px;
+      line-height: 15px;
+      color: var(--color-black);
+    }
+    p:nth-child(2){
+      display: flex; align-items: center;
+      font-family: var(--font-panton);
+      font-style: normal;
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 14px;
+      text-align: right;
+      text-transform: uppercase;
+      color: #1A1A18;
+      img{
+        margin-right: 10px;
+      }
+    }
+  }
+  .btn-group{
+    display: flex; align-items: center; justify-content: space-between;
+    .myButton{
+      width: 100%;
+    }
+    button{
+      font-family: var(--font-panton);
+      font-style: normal;
+      font-weight: 700;
+      font-size: 12px;
+      line-height: 14px;
+      text-align: center;
+      text-transform: uppercase;
+      color: var(--color-violet);
+      background: none; border: none; outline: none;
+      min-width: 85px; margin-left: 10px;
+    }
+  }
+}

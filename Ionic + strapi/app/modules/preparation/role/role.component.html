@@ -1,0 +1,44 @@
+<app-fruit-bg></app-fruit-bg>
+
+<div class="wrap" [ngClass]="{'buyer-status': !isRole}">
+
+  <app-back (click)="isRole = true"></app-back>
+
+  <h4>{{isRole ? 'Welcome to PickAll': 'A bit more information about you'}}</h4>
+
+  <p *ngIf="isRole">Your "all -in-one" app, which you can order anything you want and you get it in minutes</p>
+
+  <div class="el">
+    <ion-button *ngIf="isRole" class="myButton violet" (click)="isRole = false; chooseRole('buyer')">
+      I want to order
+    </ion-button>
+
+    <div class="box" routerLink="../login" (click)="socialMember(false)">
+      <p>I’m a usual customer</p>
+    </div>
+  </div>
+
+  <div class="el">
+    <ion-button *ngIf="isRole" class="myButton green" routerLink="../login" (click)="chooseRole('picker')">
+      I want to deliver
+    </ion-button>
+
+    <div class="box green">
+      <span class="social-link" routerLink="../login" (click)="socialMember(true)"></span>
+      <p>I’m social member</p>
+      <app-hint></app-hint>
+    </div>
+  </div>
+
+
+  <ion-button class="myButton yellow" *ngIf="isRole" routerLink="../login"
+              (click)="chooseRole('volunteer')">
+    I WANT TO BE A VOLUNTEER
+  </ion-button>
+
+  <ion-button class="myButton custom-partner" *ngIf="isRole" routerLink="../partner-create"
+              (click)="chooseRole('partner')">
+    I WANT TO BE A PARTNER
+  </ion-button>
+
+</div>

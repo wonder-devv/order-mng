@@ -1,0 +1,21 @@
+:host{
+  >div{
+    height: 97px; bottom: 0; transition: .3s; position: relative; width: 100vw;
+    background: var(--color-violet); display: flex; align-items: center;
+    justify-content: space-between; padding: 5px 33px 0 33px;
+    a{
+      width: 36px; height: 36px;  display: flex; align-items: center; justify-content: center;
+      outline: none; position: relative;
+      &.active:before{
+        width: 8px; height: 8px; background: var(--color-white); border-radius: 8px; transition: .3s;
+        content: ''; position: absolute; bottom: -14px; left: 50%;  transform: translate(-50%, 0);
+      }
+    }
+    &.small{
+      height: 60px; padding-top: 0;
+      a.active:before{
+        bottom: -8px;
+      }
+    }
+  }
+}

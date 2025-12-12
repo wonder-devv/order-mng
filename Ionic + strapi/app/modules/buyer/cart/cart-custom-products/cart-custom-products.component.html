@@ -1,0 +1,38 @@
+<ng-container *ngIf="products.length">
+  <span>Not listed products</span>
+  <p class="title">HI, WHAT CAN WE GET FOR YOU?</p>
+  <span>If it fits in the Picker's backpack, we can deliver it</span>
+
+  <div class="line" *ngFor="let product of products">
+    <input type="text" class="myInput yellow" placeholder="custom product" [value]="product.title"
+           [name]="product.id" (input)="onInputChange(product.id, $event.target.value)">
+
+    <div class="controls">
+      <div class="minus"><img src="assets/img/svg/minus.svg" alt="minus" (click)="minus(product.id)"></div>
+      <span>{{product.count}}</span>
+      <div class="plus"><img src="assets/img/svg/plus.svg" alt="plus" (click)="plus(product.id)"></div>
+    </div>
+  </div>
+
+</ng-container>
+
+<ion-button class="myButton yellow mb" (click)="isActive = true; addOrder()">Add not listed products</ion-button>
+
+<ng-container *ngIf="products.length">
+  <p class="title">ESTIMATED PRODUCT COST </p>
+  <ion-segment mode="ios" class="myTab green" [value]="cost"  (ionChange)="selectCost($event)">
+    <ion-segment-button value="50.00">
+      <ion-label>0 - 50.00 CHF</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="99.00">
+      <ion-label>50.00 - 99.00 CHF</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="149.00">
+      <ion-label>100.00 - 149.00 CHF</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="200.00">
+      <ion-label>150.00 - 200.00 CHF</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+</ng-container>
+

@@ -1,0 +1,47 @@
+<app-header class="red">
+  <div class="line">
+    <h2>Profile</h2>
+    <app-menu></app-menu>
+  </div>
+</app-header>
+
+<div class="wrap">
+  <div class="group">
+    <div class="profile-img">
+      <img src="assets/img/unnamed.png" alt="profile" *ngIf="!user?.profile_image">
+        <div class="img-bg" [style]="'background-image: url(' + apiUrl + user.profile_image.url + ')'"
+             *ngIf="user?.profile_image"></div>
+    </div>
+    <div>
+      <h3>{{user?.firstName}} {{user?.lastName}}
+        <img src="assets/img/svg/settings.svg" alt="setting" routerLink="/profile/personal-setting">
+      </h3>
+      <p>{{user?.phone}}</p>
+      <p>{{user?.email}}</p>
+    </div>
+  </div>
+
+  <p>Account info</p>
+  <ul class="list">
+    <li routerLink="/profile/credit-card">Credit cards</li>
+    <li routerLink="/profile/address">Shipping address</li>
+    <li routerLink="/profile/password-edit">Change password</li>
+    <li>Socail membership</li>
+  </ul>
+
+  <p>Purchased history</p>
+  <ul class="list">
+    <li>Orders</li>
+  </ul>
+
+  <p>Other</p>
+  <ul class="list">
+    <li routerLink="/profile/language">Language</li>
+    <li routerLink="/profile/help">Help</li>
+    <li routerLink="/profile/zip-code">Check Picker coverage</li>
+  </ul>
+
+  <a class="logout" (click)="logout()">Logout</a>
+</div>
+
+<app-tabs></app-tabs>

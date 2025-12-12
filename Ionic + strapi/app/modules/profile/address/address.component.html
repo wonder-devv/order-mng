@@ -1,0 +1,24 @@
+<app-header class="red">
+  <div class="line">
+    <ion-back-button defaultHref="/profile" mode="md" class="myBack" icon="assets/img/svg/back.svg"></ion-back-button>
+    <h2>Shipping address</h2>
+    <app-menu></app-menu>
+  </div>
+</app-header>
+
+<div class="wrap">
+  <p>Current address</p>
+
+  <div class="address" *ngFor="let address of addresses">
+    <div class="box" [routerLink]="'/profile/address-edit/' + address.id" *ngIf="address">
+      <span>{{address?.name}} <span *ngIf="address.is_primary">(primary)</span></span>
+      <p>{{address?.street}}, {{address?.house}} <img src="assets/img/svg/arrow_right.svg" alt="arrow"></p>
+      <span>{{address?.country.name}}, {{address?.city}}</span>
+    </div>
+  </div>
+
+
+  <div class="box add" routerLink="/profile/address-edit">
+    <p>Add new address <img src="assets/img/svg/arrow_right.svg" alt="arrow"></p>
+  </div>
+</div>

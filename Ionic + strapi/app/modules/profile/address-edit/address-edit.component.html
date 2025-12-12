@@ -1,0 +1,59 @@
+<app-header class="red">
+  <div class="line">
+    <ion-back-button defaultHref="/profile" mode="md" class="myBack" icon="assets/img/svg/back.svg"></ion-back-button>
+    <h2>Edit shipping address</h2>
+    <app-menu></app-menu>
+  </div>
+</app-header>
+
+<div class="wrap">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" *ngIf="form">
+    <p class="title">Address name</p>
+    <input formControlName="name" placeholder="My Home"
+           class="myInput yellow" [ngClass]="{ 'error': submitted && f.name.errors }">
+
+    <ng-container *ngIf="countryList.length">
+      <p class="title">Country</p>
+      <ion-select class="mySelect country" placeholder="Country" interface="action-sheet" mode="md"
+                  formControlName="country" [ngClass]="{ 'error': submitted && f.country.errors }">
+        <ion-select-option *ngFor="let country of countryList"
+                           [value]="country.id">{{country.name}}</ion-select-option>
+      </ion-select>
+
+    </ng-container>
+
+    <p class="title">City</p>
+    <input formControlName="city" placeholder="Zurich"
+           class="myInput yellow" [ngClass]="{ 'error': submitted && f.city.errors }">
+
+    <p class="title">Street</p>
+    <input formControlName="street" placeholder="Max Muster, Teststreet"
+           class="myInput yellow" [ngClass]="{ 'error': submitted && f.street.errors }">
+
+    <div class="group">
+      <p class="title">House #</p>
+      <p class="title">Floor</p>
+      <p class="title">Apartament</p>
+      <input formControlName="house" placeholder="12"
+             class="myInput yellow" [ngClass]="{ 'error': submitted && f.house.errors }">
+      <input formControlName="floor" placeholder="2"
+             class="myInput yellow" [ngClass]="{ 'error': submitted && f.floor.errors }">
+      <input formControlName="apartment" placeholder="44"
+             class="myInput yellow" [ngClass]="{ 'error': submitted && f.apartment.errors }">
+    </div>
+
+    <p class="title">Additional info</p>
+    <input formControlName="description" placeholder="2nd front door"
+           class="myInput yellow" [ngClass]="{ 'error': submitted && f.description.errors }">
+
+    <ion-item>
+      <ion-checkbox class="myCheck" mode="md" formControlName="is_primary"></ion-checkbox>
+      <ion-label>Is primary</ion-label>
+    </ion-item>
+
+    <div class="btn-group">
+      <ion-button class="myButton violet" type="submit">Update</ion-button>
+      <button type="button" routerLink="/profile">Cancel</button>
+    </div>
+  </form>
+</div>

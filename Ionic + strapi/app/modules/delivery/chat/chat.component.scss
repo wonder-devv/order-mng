@@ -1,0 +1,79 @@
+:host{
+  background: var(--color-milk);
+
+  app-header .line{
+    display: flex; width: 100%; align-items: center;
+    h3{
+      font-family: var(--font-panton);
+      font-style: normal;
+      font-weight: bold;
+      font-size: 24px;
+      line-height: 35px;
+      color: var(--color-white);
+      margin: 0 20px;
+    }
+  }
+
+  .wrap{
+    height: 100%; padding-top: 45px; padding-bottom: 32px;
+    .date{
+      font-family: var(--font-panton);
+      font-style: normal;
+      font-weight: bold;
+      font-size: 11px;
+      line-height: 18px;
+      text-transform: uppercase;
+      color: #C9C9C9; margin-bottom: 14px;
+    }
+    .title{
+      font-family: var(--font-monoserrat);
+      font-style: normal; margin-bottom: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 23px;
+      text-transform: uppercase;
+      color: var(--color-violet);
+    }
+
+    app-client-line{
+      margin-bottom: 30px;
+    }
+
+    .chat{
+      padding: 0; margin: 0; max-height: calc(100vh - 445px); overflow: auto;
+      li{
+        display: flex; align-items: flex-start; margin-bottom: 21px;
+        p{
+          font-family: var(--font-monoserrat); font-style: normal;
+          font-weight: normal; font-size: 12px; line-height: 15px;
+          color: var(--color-white);
+        }
+        span{
+          font-family: var(--font-panton); font-style: normal;
+          font-weight: bold; font-size: 11px; line-height: 18px;
+          text-transform: uppercase; color: #C9C9C9; padding-top: 4px;
+        }
+        &.buyer{
+          p{
+            background: var(--color-green); border-radius: 0 20px 20px 40px;
+            padding: 5px 28px 5px 34px; margin-right: 10px;
+          }
+        }
+        &.picker{
+          p{
+            background: var(--color-violet); border-radius: 20px 0 40px 20px;
+            padding: 5px 34px 5px 28px; margin-left: 10px;
+          }
+        }
+      }
+    }
+  }
+
+  .input{
+    position: fixed; width: 100vw; padding: 0 24px; left: 0; bottom: 29px;
+    >img{
+      position: absolute; top: 10px; right: 44px;
+      filter: brightness(0) saturate(100%) invert(70%) sepia(26%) saturate(9%) hue-rotate(73deg) brightness(106%) contrast(96%);
+    }
+  }
+}

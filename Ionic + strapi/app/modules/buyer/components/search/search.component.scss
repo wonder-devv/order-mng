@@ -1,0 +1,25 @@
+input{
+  font-family: var(--font-monoserrat);
+  font-style: normal;
+  font-weight: normal;
+  font-size: 12px;
+  line-height: 15px;
+  color: var(--color-black);
+  outline: none;
+  border-radius: 3px; width: 100%;
+  box-sizing: border-box;
+  padding: 13px 20px 12px 47px;
+  border: 1px solid #EFEFEF;
+
+  &::placeholder{
+    color: #C6C6C6;
+  }
+}
+
+:host{
+  position: relative; display: flex; width: 100%;
+  &::before{
+    content: url("../../../../../assets/img/svg/serch.svg"); position: absolute;
+    top: 11px; left: 16px;
+  }
+}

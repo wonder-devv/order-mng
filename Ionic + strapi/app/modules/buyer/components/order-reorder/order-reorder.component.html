@@ -1,0 +1,15 @@
+<ng-container *ngIf="!!data">
+  <img [src]="apiUrl + data.poster.url" alt="product">
+
+  <div class="data">
+    <div class="line">
+      <p class="text">{{data.title}} <br> {{data.weight}}</p>
+      <p class="brand">{{data.market.title}}</p>
+    </div>
+
+    <div class="line">
+      <p class="price">{{data.price}} {{data.currency}}</p>
+      <ion-button class="myButton green" (click)="reorder(data.id, data.price)">REORDER</ion-button>
+    </div>
+  </div>
+</ng-container>

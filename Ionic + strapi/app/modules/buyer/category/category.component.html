@@ -1,0 +1,19 @@
+<app-header>
+  <div class="line">
+    <ion-back-button defaultHref="/buyer" mode="md" class="myBack" icon="assets/img/svg/back.svg"></ion-back-button>
+  </div>
+</app-header>
+
+<div class="wrap">
+  <app-search></app-search>
+
+  <p class="title">{{title}} categories</p>
+
+  <div class="list" *ngIf="categoryData.length">
+    <app-category-item *ngFor="let data of categoryData"
+                       [data]="data" [link]="'/buyer/category/' + id + '/' + data.id"
+    ></app-category-item>
+  </div>
+
+  <p class="nothing" *ngIf="!categoryData.length">sorry, nothing found!!!</p>
+</div>

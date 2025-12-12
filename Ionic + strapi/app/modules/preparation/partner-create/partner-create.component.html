@@ -1,0 +1,97 @@
+<form class="wrap" [formGroup]="loginForm" (ngSubmit)="onSubmit()" *ngIf="loginForm && !requestSuccess">
+  <h4>I want to apply as Partner</h4>
+
+  <p>Company</p>
+  <input formControlName="company" placeholder="Company name"
+         class="myInput yellow" [ngClass]="{ 'error': submitted && f.company.errors }">
+  <span class="err-text" *ngIf="submitted && f.company.errors">company is missing</span>
+
+  <p>First Name</p>
+  <input formControlName="firstName" placeholder="Enter first name"
+         class="myInput yellow" [ngClass]="{ 'error': submitted && f.firstName.errors }">
+  <span class="err-text" *ngIf="submitted && f.firstName.errors">first name is missing</span>
+
+  <p>Last Name</p>
+  <input formControlName="lastName" placeholder="Enter last name"
+         class="myInput yellow" [ngClass]="{ 'error': submitted && f.lastName.errors }">
+  <span class="err-text" *ngIf="submitted && f.lastName.errors">last name is missing</span>
+
+  <p>Mobile number</p>
+  <input formControlName="phone" placeholder="+41 00 000 00 00"
+         class="myInput yellow" [ngClass]="{ 'error': submitted && f.phone.errors }">
+  <span class="err-text" *ngIf="submitted && f.phone.errors">Mobile number is missing</span>
+
+  <p>Email</p>
+  <input formControlName="email" placeholder="example@email.com" type="email"
+         class="myInput yellow" [ngClass]="{ 'error': submitted && f.email.errors }">
+  <span class="err-text" *ngIf="submitted && f.email.errors"> Email is missing or wrong format</span>
+
+  <ng-container *ngIf="countryList.length">
+    <p>Country</p>
+    <ion-select class="mySelect country" placeholder="Country" interface="action-sheet" mode="md"
+                formControlName="country" [ngClass]="{ 'error': submitted && f.country.errors }">
+      <ion-select-option *ngFor="let country of countryList"
+                         [value]="country.id">{{country.name}}</ion-select-option>
+    </ion-select>
+  </ng-container>
+  <span class="err-text" *ngIf="submitted && f.country.errors">country is missing</span>
+
+  <p>City</p>
+  <input formControlName="city" placeholder="City" type="text"
+         class="myInput yellow" [ngClass]="{ 'error': submitted && f.city.errors }">
+  <span class="err-text" *ngIf="submitted && f.city.errors">city is missing</span>
+
+  <p>Street name</p>
+  <input formControlName="street" placeholder="Street name" type="text"
+         class="myInput yellow" [ngClass]="{ 'error': submitted && f.street.errors }">
+  <span class="err-text" *ngIf="submitted && f.street.errors">street is missing</span>
+
+  <div class="group">
+    <div>
+      <p>House #</p>
+      <input formControlName="house" placeholder="Number" type="number"
+             class="myInput yellow" [ngClass]="{ 'error': submitted && f.house.errors }">
+      <span class="err-text" *ngIf="submitted && f.house.errors">house is missing</span>
+    </div>
+    <div>
+      <p>ZIP code</p>
+      <input formControlName="zip" placeholder="ZIP code" type="text"
+             class="myInput yellow" [ngClass]="{ 'error': submitted && f.zip.errors }">
+      <span class="err-text" *ngIf="submitted && f.zip.errors">zip code is missing</span>
+    </div>
+  </div>
+
+  <p>Company Logo</p>
+  <app-upload label="Upload your company logo" (file)="companyLogo = $event[0]"
+              [ngClass]="{ 'error': submitted && !companyLogo }"></app-upload>
+  <span class="err-text" *ngIf="submitted && !companyLogo">please upload company logo</span>
+
+  <p>Company image</p>
+  <app-upload label="Upload your company image" (file)="companyImage = $event[0]"
+              [ngClass]="{ 'error': submitted && !companyImage }"></app-upload>
+  <span class="err-text" *ngIf="submitted && !companyImage">please upload company image</span>
+
+  <ng-container *ngIf="countryList.length">
+    <p>Category</p>
+    <ion-select class="mySelect" placeholder="Category" interface="action-sheet" mode="md"
+                formControlName="category" [ngClass]="{ 'error': submitted && f.category.errors }">
+      <ion-select-option *ngFor="let category of categoryList"
+                         [value]="category.id">{{category.title}}</ion-select-option>
+    </ion-select>
+  </ng-container>
+  <span class="err-text" *ngIf="submitted && f.category.errors">category is missing</span>
+
+  <ion-item>
+    <ion-checkbox class="myCheck" mode="md" formControlName="check1"
+                  [ngClass]="{ 'error': submitted && f.check1.errors }"></ion-checkbox>
+    <ion-label>I agree the terms and conditions</ion-label>
+  </ion-item>
+  <ion-item>
+    <ion-checkbox class="myCheck" mode="md" formControlName="check2"
+                  [ngClass]="{ 'error': submitted && f.check2.errors }"></ion-checkbox>
+    <ion-label>I'd like to have news from Pickall</ion-label>
+  </ion-item>
+
+  <ion-button class="myButton violet" type="submit">APPLY</ion-button>
+
+</form>

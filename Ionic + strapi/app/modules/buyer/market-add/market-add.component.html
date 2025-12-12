@@ -1,0 +1,51 @@
+<app-header>
+  <div class="line">
+    <ion-back-button defaultHref="/buyer" mode="md" class="myBack" icon="assets/img/svg/back.svg"></ion-back-button>
+    <h3>Add new market address</h3>
+  </div>
+</app-header>
+
+<form class="wrap" [formGroup]="form" (ngSubmit)="onSubmit()" *ngIf="form">
+  <ng-container *ngIf="countryList.length">
+    <p>Country</p>
+    <ion-select class="mySelect country" placeholder="Country" interface="action-sheet" mode="md"
+                formControlName="country" [ngClass]="{ 'error': submitted && f.country.errors }">
+      <ion-select-option *ngFor="let country of countryList"
+                         [value]="country.name">{{country.name}}</ion-select-option>
+    </ion-select>
+  </ng-container>
+  <span class="err-text" *ngIf="submitted && f.country.errors">Country is missing</span>
+
+  <p>City</p>
+  <input formControlName="city" placeholder="City" type="text"
+         class="myInput yellow" [ngClass]="{ 'error': submitted && f.city.errors }">
+  <span class="err-text" *ngIf="submitted && f.city.errors">City is missing</span>
+
+  <p>Market</p>
+  <input formControlName="market" placeholder="Market" type="text"
+         class="myInput yellow" [ngClass]="{ 'error': submitted && f.market.errors }">
+  <span class="err-text" *ngIf="submitted && f.market.errors">Market is missing</span>
+
+  <p>Street Name</p>
+  <input formControlName="street" placeholder="Street" type="text"
+         class="myInput yellow" [ngClass]="{ 'error': submitted && f.street.errors }">
+  <span class="err-text" *ngIf="submitted && f.street.errors">Street is missing</span>
+
+  <div class="group">
+    <div>
+      <p>Street Number</p>
+      <input formControlName="street_n" placeholder="Street Number" type="number"
+             class="myInput yellow" [ngClass]="{ 'error': submitted && f.street_n.errors }">
+      <span class="err-text" *ngIf="submitted && f.street_n.errors">Street number is missing</span>
+    </div>
+    <div>
+      <p>PLZ</p>
+      <input formControlName="plz" placeholder="PLZ" type="number"
+             class="myInput yellow" [ngClass]="{ 'error': submitted && f.plz.errors }">
+      <span class="err-text" *ngIf="submitted && f.plz.errors">PLZ number is missing</span>
+    </div>
+  </div>
+
+  <ion-button class="myButton violet" type="submit">Select market address</ion-button>
+
+</form>

@@ -1,0 +1,35 @@
+<app-header class="red">
+  <div class="line">
+    <ion-back-button defaultHref="/profile" mode="md" class="myBack" icon="assets/img/svg/close-white.svg"></ion-back-button>
+    <h2>Contact Support</h2>
+  </div>
+</app-header>
+
+<div class="wrap">
+  <ng-template [ngIf]="!edit">
+    <p>Choose order with the problem</p>
+
+    <div *ngFor="let item of [1,2,3,4,5,6,7,8,9]">
+      <app-order-line (click)="edit = true"></app-order-line>
+    </div>
+  </ng-template>
+
+  <ng-template [ngIf]="edit">
+    <p>What your question is?</p>
+    <ion-select class="mySelect" placeholder="Choose your question" interface="action-sheet" mode="md">
+      <ion-select-option value="1">Problem with order</ion-select-option>
+      <ion-select-option value="2">Problem with app</ion-select-option>
+      <ion-select-option value="3">Problem with payment</ion-select-option>
+      <ion-select-option value="4">How to become a partner</ion-select-option>
+      <ion-select-option value="5">How to become a picker</ion-select-option>
+      <ion-select-option value="6">Other</ion-select-option>
+    </ion-select>
+
+    <app-order-line></app-order-line>
+
+    <p>Please describe what was wrong</p>
+    <app-textarea class="yellow" placeholder="Message text"></app-textarea>
+
+    <ion-button class="myButton grey">Submit</ion-button>
+  </ng-template>
+</div>

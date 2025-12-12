@@ -1,0 +1,49 @@
+:host{
+  background: var(--color-milk);
+
+  .line{
+    display: flex; width: 100%; align-items: center;
+    justify-content: space-between;
+    app-search{
+      margin-left: 6px;
+    }
+  }
+
+  .wrap{
+    height: 100%; padding-top: 40px;
+    span{
+      font-family: var(--font-panton);
+      font-style: normal;
+      font-weight: bold;
+      font-size: 11px;
+      line-height: 18px;
+      text-transform: uppercase;
+      color: #C9C9C9; margin-bottom: 14px;
+    }
+    app-search{
+      margin-bottom: 19px;
+    }
+    .title{
+      font-family: var(--font-monoserrat);
+      font-style: normal;
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 23px;
+      text-transform: uppercase;
+      color: var(--color-violet);
+      margin-bottom: 13px;
+    }
+    .nothing{
+      font-family: var(--font-panton);
+      font-style: normal;
+      font-weight: 400;
+      font-size: 12px;
+      line-height: 23px;
+      color: var(--color-black);
+      margin-bottom: 13px;
+    }
+    .list{
+      margin-bottom: 108px;
+    }
+  }
+}

@@ -1,0 +1,30 @@
+<p class="text">2. Purchasing</p>
+
+<div class="list">
+    <h4>Shopping list</h4>
+
+    <ion-item>
+        <ion-checkbox class="myCheck" mode="md" ></ion-checkbox>
+        <ion-label>All products exist</ion-label>
+    </ion-item>
+
+    <app-product-item *ngFor="let item of [1,2,3,4,5,6]"></app-product-item>
+
+</div>
+
+<h4 class="price">Approx price <span>50.35 CHF</span></h4>
+
+<h4>Final price</h4>
+
+<app-input class="yellow" placeholder="Final price you paid" name="price" type="number"></app-input>
+
+<h4>Bill photo</h4>
+
+<app-upload></app-upload>
+
+<div class="btn-group">
+    <ion-button class="myButton grey" routerLink="performing">Products purchased</ion-button>
+    <button>Cancel order fulfillment</button>
+</div>
+
+<app-map-tab></app-map-tab>

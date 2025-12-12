@@ -1,0 +1,15 @@
+<app-header>
+  <div class="location">Your location: 8000 Zürich</div>
+</app-header>
+
+<div class="wrap">
+  <p class="date">10 march 19:27</p>
+  <app-statistics [quantityOders]="quantityOders" [income]="income"></app-statistics>
+
+  <div class="list">
+    <p>Orders near you</p>
+    <app-order *ngFor="let item of dataSourse" [dataSourse]="item" [tips]="role"></app-order>
+  </div>
+</div>
+
+<app-tabs type="delivery"></app-tabs>

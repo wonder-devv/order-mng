@@ -1,0 +1,26 @@
+input{
+  width: 100%;
+  background: var(--color-white);
+  border: 1px solid #EFEFEF;
+  box-sizing: border-box;
+  border-radius: 3px;
+  max-height: 40px;
+  padding: 13px 15px 12px 15px;
+  outline: none;
+
+  font-family: var(--font-monoserrat);
+  font-style: normal;
+  font-weight: normal;
+  font-size: 12px;
+  line-height: 15px;
+  color: var(--color-black);
+
+  &::placeholder{
+    color: var(--color-grey);
+  }
+}
+:host(.yellow){
+  input{
+    border-color: var(--color-yellow);
+  }
+}

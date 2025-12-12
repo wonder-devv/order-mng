@@ -1,0 +1,107 @@
+<app-header class="blue">
+  <div class="line">
+    <h3>Cart</h3>
+    <app-menu></app-menu>
+  </div>
+</app-header>
+
+<div class="wrap">
+  <ng-template [ngIf]="productsData.length || customProducts.length">
+
+    <app-market-item [data]="market" *ngIf="market"></app-market-item>
+
+    <p class="title">Shopping list</p>
+    <div class="productsData">
+      <app-order-item *ngFor="let item of productsData" [data]="item.product"
+                      [count]="item.count" (countData)="changeProductData($event)"></app-order-item>
+    </div>
+
+    <ion-button class="myButton violet mt" [routerLink]="'/buyer/market-products/' + market.id" *ngIf="market">
+      Add more products from product list
+    </ion-button>
+    <app-cart-custom-products (productsChanges)="getCustomProducts($event)"
+                               [products]="customProducts"></app-cart-custom-products>
+
+    <p class="title">From: </p>
+    <div class="address">
+      <input name="address" [(ngModel)]="from" #from_a
+             type="text" class="myInput yellow">
+      <span (click)="from_a.focus()">CHANGE</span>
+    </div>
+
+    <p class="title">TO: </p>
+    <div class="address">
+      <input name="address" [value]="addressValue ? addressValue : 'Please add address'"
+             type="text" readonly class="myInput yellow">
+      <span routerLink="/profile/address">CHANGE</span>
+    </div>
+
+    <p class="title">WHEN: </p>
+    <app-date-time (data)="deliveryTime = $event"></app-date-time>
+
+    <p class="title">PAYMENT: </p>
+    <div class="long">
+      <ion-segment mode="ios" class="myTab green">
+        <ion-segment-button value="99">
+          <ion-label>Add new card</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+    </div>
+
+    <p class="title">TIPS <span>do you want to give additional support the picker?</span> </p>
+    <ion-segment mode="ios" class="myTab green tips" (ionChange)="tipChange($event)">
+      <ion-segment-button value="2">
+        <ion-label>2.00 CHF</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="5">
+        <ion-label>5.00 CHF</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="10">
+        <ion-label>10.00 CHF</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+
+    <hr>
+
+    <div class="info">
+      <div>
+        <p>Order number</p> <span>{{orderNumber}}</span>
+      </div>
+      <div>
+        <p>Order summary</p> <span>{{orderSummary}}</span>
+      </div>
+      <div>
+        <p>Tips</p> <span>{{tip}}</span>
+      </div>
+      <div *ngIf="customProducts.length">
+        <p>Deposit (not listed products)</p> <span>{{deposit}}</span>
+      </div>
+      <!--<div>-->
+        <!--<p>Fee</p> <span>15</span>-->
+      <!--</div>-->
+      <div>
+        <p>Total</p> <span>{{total}}</span>
+      </div>
+
+      <div *ngIf="customProducts.length" class="text-i">
+        <p class="yellow">
+          The final cost will be determined after the delivery.
+          If the price will be higher than expected, picker will contact you.
+        </p>
+      </div>
+
+      <div>
+        <ion-button class="myButton violet" type="button" (click)="submit()">Proceed to payment</ion-button>
+        <button routerLink="/buyer">Cancel</button>
+      </div>
+    </div>
+  </ng-template>
+
+
+  <app-popular-products *ngIf="!productsData.length && !customProducts.length && orders" (onselect)="init()"
+  ></app-popular-products>
+
+  <app-empty-cart *ngIf="!productsData.length && !customProducts.length && !orders"></app-empty-cart>
+</div>
+
+<app-tabs></app-tabs>

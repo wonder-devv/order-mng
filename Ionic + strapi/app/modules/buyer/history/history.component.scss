@@ -1,0 +1,33 @@
+:host{
+  background: var(--color-milk);
+
+  .line{
+    display: flex; width: 100%; align-items: center;
+    h3{
+      font-family: var(--font-panton);
+      font-style: normal;
+      font-weight: bold;
+      font-size: 24px;
+      line-height: 35px;
+      color: var(--color-white);
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+    }
+  }
+
+  .wrap{
+    height: 100%; padding-top: 45px;
+
+    .myTab{
+      margin-bottom: 24px;
+      ion-label{
+        font-family: var(--font-panton);
+        font-style: normal;
+        font-weight: bold;
+        font-size: 14px;
+        line-height: 23px;
+        text-align: center;
+        text-transform: uppercase;
+      }
+    }
+  }
+}

@@ -1,0 +1,228 @@
+<form class="wrap" [formGroup]="loginForm" (ngSubmit)="onSubmit()" *ngIf="role && started">
+  <ng-container *ngIf="role === 'buyer' && !isSocialMember">
+    <h4>Create usual customer account</h4>
+
+    <p>First Name</p>
+    <input formControlName="firstName" placeholder="Enter first name"
+           class="myInput yellow" [ngClass]="{ 'error': submitted && f.firstName.errors }">
+    <span class="err-text" *ngIf="submitted && f.firstName.errors">first name is missing</span>
+
+    <p>Last Name</p>
+    <input formControlName="lastName" placeholder="Enter last name"
+           class="myInput yellow" [ngClass]="{ 'error': submitted && f.lastName.errors }">
+    <span class="err-text" *ngIf="submitted && f.lastName.errors">last name is missing</span>
+
+    <p>Mobile number</p>
+    <input formControlName="phone" placeholder="+41 00 000 00 00"
+           class="myInput yellow" [ngClass]="{ 'error': submitted && f.phone.errors }">
+    <span class="err-text" *ngIf="submitted && f.phone.errors">Mobile number is missing</span>
+
+    <p>Email</p>
+    <input formControlName="email" placeholder="example@email.com" type="email"
+           class="myInput yellow" [ngClass]="{ 'error': submitted && f.email.errors }">
+    <span class="err-text" *ngIf="submitted && f.email.errors"> Email is missing or wrong format</span>
+
+    <p>Password</p>
+    <input formControlName="password" placeholder="more 8 letter" type="password"
+           class="myInput yellow" [ngClass]="{ 'error': submitted && f.password.errors }">
+    <span class="err-text" *ngIf="submitted && f.password.errors">
+      please choose at least 8 characters including numbers and at less one uppercase and lowercase char
+    </span>
+
+    <ion-item>
+      <ion-checkbox class="myCheck" mode="md" formControlName="check1"
+                    [ngClass]="{ 'error': submitted && f.check1.errors }"></ion-checkbox>
+      <ion-label>I agree the terms and conditions</ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-checkbox class="myCheck" mode="md" formControlName="check2"
+                    [ngClass]="{ 'error': submitted && f.check2.errors }"></ion-checkbox>
+      <ion-label>I'd like to have news from Pickall</ion-label>
+    </ion-item>
+
+    <ion-button class="myButton violet" type="submit">CREATE</ion-button>
+
+    <p class="last">Already have an account? <a routerLink="/preparation/login">Login</a></p>
+  </ng-container>
+
+  <ng-container *ngIf="role === 'buyer' && isSocialMember">
+    <h4>Create social member account</h4>
+
+    <p>First Name</p>
+    <input formControlName="firstName" placeholder="Enter first name"
+           class="myInput yellow" [ngClass]="{ 'error': submitted && f.firstName.errors }">
+    <span class="err-text" *ngIf="submitted && f.firstName.errors">first name is missing</span>
+
+    <p>Last Name</p>
+    <input formControlName="lastName" placeholder="Enter last name"
+           class="myInput yellow" [ngClass]="{ 'error': submitted && f.lastName.errors }">
+    <span class="err-text" *ngIf="submitted && f.lastName.errors">last name is missing</span>
+
+    <p>Mobile number</p>
+    <input formControlName="phone" placeholder="+41 00 000 00 00"
+           class="myInput yellow" [ngClass]="{ 'error': submitted && f.phone.errors }">
+    <span class="err-text" *ngIf="submitted && f.phone.errors">Mobile number is missing</span>
+
+    <p>Email</p>
+    <input formControlName="email" placeholder="example@email.com" type="email"
+           class="myInput yellow" [ngClass]="{ 'error': submitted && f.email.errors }">
+    <span class="err-text" *ngIf="submitted && f.email.errors">Email is missing or wrong format</span>
+
+    <p>Password</p>
+    <input formControlName="password" placeholder="more 8 letter" type="password"
+           class="myInput yellow" [ngClass]="{ 'error': submitted && f.password.errors }">
+    <span class="err-text" *ngIf="submitted && f.password.errors">
+      please choose at least 8 characters including numbers and at less one uppercase and lowercase char
+    </span>
+
+    <ng-container *ngIf="countryList.length">
+      <p>Country</p>
+      <ion-select class="mySelect country" placeholder="Country" interface="action-sheet" mode="md"
+                  formControlName="country" [ngClass]="{ 'error': submitted && f.country.errors }">
+        <ion-select-option *ngFor="let country of countryList"
+                           [value]="country.id">{{country.name}}</ion-select-option>
+      </ion-select>
+    </ng-container>
+    <span class="err-text" *ngIf="submitted && f.country.errors">Country is missing</span>
+
+    <p>City</p>
+    <input formControlName="city" placeholder="City" type="text"
+           class="myInput yellow" [ngClass]="{ 'error': submitted && f.city.errors }">
+    <span class="err-text" *ngIf="submitted && f.city.errors">City is missing</span>
+
+    <p>Street name</p>
+    <input formControlName="street" placeholder="Street name" type="text"
+           class="myInput yellow" [ngClass]="{ 'error': submitted && f.street.errors }">
+    <span class="err-text" *ngIf="submitted && f.street.errors">Street is missing</span>
+
+    <div class="group">
+      <div>
+        <p>House #</p>
+        <input formControlName="house" placeholder="Number" type="number"
+               class="myInput yellow" [ngClass]="{ 'error': submitted && f.house.errors }">
+        <span class="err-text" *ngIf="submitted && f.house.errors">House is missing</span>
+      </div>
+      <div>
+        <p>ZIP code</p>
+        <input formControlName="zip" placeholder="ZIP code" type="text"
+               class="myInput yellow" [ngClass]="{ 'error': submitted && f.zip.errors }">
+        <span class="err-text" *ngIf="submitted && f.zip.errors">ZIP code is missing</span>
+      </div>
+    </div>
+
+    <p>ID or disabled pass for the validation</p>
+    <app-upload label="Upload your ID" (file)="passportImage = $event[0]"
+                [ngClass]="{ 'error': submitted && !passportImage }"></app-upload>
+    <span class="err-text" *ngIf="submitted && !passportImage">please upload id</span>
+
+    <ion-item>
+      <ion-checkbox class="myCheck" mode="md" formControlName="check1"
+                    [ngClass]="{ 'error': submitted && f.check1.errors }"></ion-checkbox>
+      <ion-label> I agree the terms and conditions</ion-label>
+    </ion-item>
+
+    <ion-item>
+      <ion-checkbox class="myCheck" mode="md" formControlName="check2"
+                    [ngClass]="{ 'error': submitted && f.check2.errors }"></ion-checkbox>
+      <ion-label>I'd like to have news from Pickall</ion-label>
+    </ion-item>
+
+    <ion-button class="myButton violet" type="submit">CREATE</ion-button>
+
+    <p class="last">Already have an account? <a routerLink="/preparation/login">Login</a></p>
+  </ng-container>
+
+  <ng-container *ngIf="role === 'picker' || role === 'volunteer'">
+    <h4>Create {{role}} account</h4>
+
+    <p>First Name</p>
+    <input formControlName="firstName" placeholder="Enter first name"
+           class="myInput yellow" [ngClass]="{ 'error': submitted && f.firstName.errors }">
+    <span class="err-text" *ngIf="submitted && f.firstName.errors">first name is missing</span>
+
+    <p>Last Name</p>
+    <input formControlName="lastName" placeholder="Enter last name"
+           class="myInput yellow" [ngClass]="{ 'error': submitted && f.lastName.errors }">
+    <span class="err-text" *ngIf="submitted && f.lastName.errors">last name is missing</span>
+
+    <p>Profile image</p>
+    <app-upload label="Upload your profile image" (file)="profileImage = $event[0]"
+                [ngClass]="{ 'error': submitted && !profileImage }"></app-upload>
+    <span class="err-text" *ngIf="submitted && !profileImage">please upload profile image</span>
+
+    <p>Mobile number</p>
+    <input formControlName="phone" placeholder="+41 00 000 00 00"
+           class="myInput yellow" [ngClass]="{ 'error': submitted && f.phone.errors }">
+    <span class="err-text" *ngIf="submitted && f.phone.errors">mobile number is missing</span>
+
+    <p>Email</p>
+    <input formControlName="email" placeholder="example@email.com" type="email"
+           class="myInput yellow" [ngClass]="{ 'error': submitted && f.email.errors }">
+    <span class="err-text" *ngIf="submitted && f.email.errors">Email is missing or wrong format</span>
+
+    <p>Password</p>
+    <input formControlName="password" placeholder="more 8 letter" type="password"
+           class="myInput yellow" [ngClass]="{ 'error': submitted && f.password.errors }">
+    <span class="err-text" *ngIf="submitted && f.password.errors">
+      please choose at least 8 characters including numbers and at less one uppercase and lowercase char
+    </span>
+
+    <ng-container *ngIf="countryList.length">
+      <p>Country</p>
+      <ion-select class="mySelect country" placeholder="Country" interface="action-sheet" mode="md"
+                  formControlName="country" [ngClass]="{ 'error': submitted && f.country.errors }">
+        <ion-select-option *ngFor="let country of countryList"
+                [value]="country.id">{{country.name}}</ion-select-option>
+      </ion-select>
+    </ng-container>
+    <span class="err-text" *ngIf="submitted && f.country.errors">country is missing</span>
+
+    <p>City</p>
+    <input formControlName="city" placeholder="City" type="text"
+           class="myInput yellow" [ngClass]="{ 'error': submitted && f.city.errors }">
+    <span class="err-text" *ngIf="submitted && f.city.errors">city is missing</span>
+
+    <p>Street name</p>
+    <input formControlName="street" placeholder="Street name" type="text"
+           class="myInput yellow" [ngClass]="{ 'error': submitted && f.street.errors }">
+    <span class="err-text" *ngIf="submitted && f.street.errors">street is missing</span>
+
+    <div class="group">
+      <div>
+        <p>House #</p>
+        <input formControlName="house" placeholder="Number" type="number"
+               class="myInput yellow" [ngClass]="{ 'error': submitted && f.house.errors }">
+        <span class="err-text" *ngIf="submitted && f.house.errors">house is missing</span>
+      </div>
+      <div>
+        <p>ZIP code</p>
+        <input formControlName="zip" placeholder="ZIP code" type="text"
+               class="myInput yellow" [ngClass]="{ 'error': submitted && f.zip.errors }">
+        <span class="err-text" *ngIf="submitted && f.zip.errors">zip code is missing</span>
+      </div>
+    </div>
+
+    <p>ID or Passport</p>
+    <app-upload label="Upload your ID or passport" (file)="passportImage = $event[0]"
+                [ngClass]="{ 'error': submitted && !passportImage }"></app-upload>
+    <span class="err-text" *ngIf="submitted && !passportImage">please upload ID or Passport</span>
+    <!--<p>IBAN number</p>-->
+    <!--<input formControlName="iban" placeholder="Number" type="number"-->
+           <!--class="myInput yellow" [ngClass]="{ 'error': submitted && f.iban.errors }">-->
+
+    <ion-item>
+      <ion-checkbox class="myCheck" mode="md" formControlName="check1"
+                    [ngClass]="{ 'error': submitted && f.check1.errors }"></ion-checkbox>
+      <ion-label>I agree the terms and conditions</ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-checkbox class="myCheck" mode="md" formControlName="check2"
+                    [ngClass]="{ 'error': submitted && f.check2.errors }"></ion-checkbox>
+      <ion-label>I'd like to have news from Pickall</ion-label>
+    </ion-item>
+
+    <ion-button class="myButton violet" type="submit">CREATE</ion-button>
+
+    <p class="last">Already have an account? <a routerLink="/preparation/login">Login</a></p>
+  </ng-container>
+</form>

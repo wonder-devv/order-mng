@@ -1,0 +1,14 @@
+<ion-checkbox class="myCheck" mode="md" *ngIf="!noCheck"></ion-checkbox>
+
+<div>
+    <img *ngIf="picture" [src]="picture" alt="meat" class="product">
+    <div *ngIf="!picture" class="product">
+        <ion-icon name="image-outline"></ion-icon>
+    </div>
+    <div class="info">
+        <p>{{ productName }} <br> {{ weight }}</p>
+        <span>{{ cost | number:'1.2' }} {{ currency }}</span>
+    </div>
+
+    <p class="count">{{ quantity }}x</p>
+</div>

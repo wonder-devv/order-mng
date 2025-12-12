@@ -1,0 +1,5 @@
+<h4>Most frequently purchased products</h4>
+
+<app-order-reorder *ngFor="let product of products" [data]="product" (onselect)="reorder()"></app-order-reorder>
+
+<ion-button class="myButton yellow" routerLink="../">Keep On Shopping</ion-button>

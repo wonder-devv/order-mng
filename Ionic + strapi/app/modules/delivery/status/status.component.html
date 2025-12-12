@@ -1,0 +1,28 @@
+<app-header class="blue">
+  <div class="line">
+    <h3>Order performing <img src="assets/img/svg/reload.svg" alt="reload"></h3>
+  </div>
+</app-header>
+
+<div class="wrap">
+  <div class="data" *ngIf="!accepted">
+    <app-client-line></app-client-line>
+
+    <div>
+      <p>The order will be completed when the buyer accepts it, in another case after 1 hour.</p>
+      <app-status-box></app-status-box>
+    </div>
+  </div>
+
+  <div class="data" *ngIf="accepted">
+    <div>
+      <p>Buyer accepted the order. <br>  Great job!</p>
+      <app-status-box type="accepted"></app-status-box>
+    </div>
+  </div>
+
+
+  <ion-button class="myButton yellow" routerLink="performing">Next order</ion-button>
+</div>
+
+<app-tabs type="delivery"></app-tabs>

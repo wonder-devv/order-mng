@@ -1,0 +1,31 @@
+<div [ngClass]="{'small': smallHeight}" *ngIf="type === 'market'">
+  <a routerLink="/buyer" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+    <img src="assets/img/svg/home.svg" alt="home">
+  </a>
+
+  <a routerLink="/buyer/cart" routerLinkActive="active">
+    <img src="assets/img/svg/shopping.svg" alt="cart">
+  </a>
+
+  <a routerLink="/buyer/history" routerLinkActive="active">
+    <img src="assets/img/svg/list.svg" alt="list">
+  </a>
+
+  <a routerLink="/profile" routerLinkActive="active">
+    <img src="assets/img/svg/user.svg" alt="user">
+  </a>
+</div>
+
+<div [ngClass]="{'small': smallHeight}" *ngIf="type === 'delivery'">
+  <a routerLink="/delivery" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+    <img src="assets/img/svg/home.svg" alt="home">
+  </a>
+
+  <a routerLink="/delivery/history" routerLinkActive="active">
+    <img src="assets/img/svg/list.svg" alt="list">
+  </a>
+
+  <a routerLink="/profile" routerLinkActive="active">
+    <img src="assets/img/svg/user.svg" alt="user">
+  </a>
+</div>

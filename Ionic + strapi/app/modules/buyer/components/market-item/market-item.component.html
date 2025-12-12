@@ -1,0 +1,6 @@
+<ng-template [ngIf]="data">
+  <div class="element" [style.background]="'url(' + apiUrl + data?.img_market.url + ')'">
+    <img [src]="apiUrl + data?.img_logo.url" alt="logo">
+    <p>{{data?.title}}</p>
+  </div>
+</ng-template>

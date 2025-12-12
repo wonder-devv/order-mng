@@ -1,0 +1,9 @@
+<div *ngIf="category" [routerLink]="'/buyer/category/' + category.id">
+  <img [src]="apiUrl + category.img.url" alt="category">
+  <p>{{category.title}}</p>
+</div>
+
+<div *ngIf="!category">
+  <ion-icon name="image-outline"></ion-icon>
+  <p class="grey">not found</p>
+</div>

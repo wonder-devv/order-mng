@@ -1,0 +1,62 @@
+:host{
+  background: var(--color-milk);
+
+  app-header .line{
+    display: flex; width: 100%; align-items: flex-start; justify-content: space-between;
+    h2{
+      font-family: var(--font-panton);
+      font-style: normal;
+      font-weight: bold;
+      font-size: 24px;
+      line-height: 35px;
+      color: var(--color-white);
+      margin: 0 20px; width: 100%;
+    }
+    app-menu{margin-top: 4px;}
+  }
+
+  .wrap{
+    height: 100%; padding-top: 45px; padding-bottom: 50px;
+    >p{
+      font-family: var(--font-monoserrat);
+      font-style: normal;
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 23px;
+      text-transform: uppercase;
+      color: var(--color-violet);
+      margin-bottom: 10px; margin-top: 4px;
+    }
+    .line{
+      display: flex; align-items: center; height: 40px; padding: 11px 16px;
+      background: var(--color-white); border: 1px solid var(--color-violet);
+      border-radius: 3px; margin-bottom: 10px; position: relative;
+      img{
+        width: 31px; height: auto; margin-right: 16px;
+      }
+      p{
+        font-family: var(--font-monoserrat);
+        font-style: normal;
+        font-weight: normal;
+        font-size: 12px;
+        line-height: 15px;
+        color: var(--color-black);
+      }
+      &::before{
+        content: url("../../../../assets/img/svg/arrow_right_grey.svg");
+        position: absolute; top: 55%; right: 17px;  transform: translate(0, -50%);
+      }
+    }
+    .add{
+      width: 100%;
+      font-family: var(--font-monoserrat);
+      font-style: normal;
+      font-weight: 600;
+      font-size: 11px;
+      line-height: 13px;
+      text-align: center;
+      color: var(--color-blue);
+      margin-top: 14px;
+    }
+  }
+}

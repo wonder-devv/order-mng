@@ -1,0 +1,48 @@
+:host{
+  display: flex; flex-direction: column; border-radius: 3px; min-height: 79px;
+  border: 1px solid #EFEFEF; background: var(--color-white); margin-bottom: 8px;
+  padding: 16px 17px 20px 16px; width: 100%; box-sizing: border-box;
+
+  >div{
+    display: flex; align-items: center; justify-content: space-between;
+    .date{
+      font-family: var(--font-panton);
+      font-style: normal;
+      font-weight: bold;
+      font-size: 11px;
+      line-height: 18px;
+      text-transform: uppercase;
+      color: #C9C9C9;
+    }
+    .market{
+      font-family: var(--font-panton);
+      font-style: normal;
+      font-weight: bold;
+      font-size: 12px;
+      line-height: 14px;
+      text-align: center; margin-right: 14px;
+      color: var(--color-violet);
+    }
+    .status{
+      font-family: var(--font-panton);
+      font-style: normal;
+      font-weight: bold;
+      font-size: 11px;
+      line-height: 13px;
+      text-align: center; background: var(--color-green);
+      color: var(--color-white); border-radius: 9px;
+      padding: 3px 14px 2px 14px;
+    }
+   .text{
+      font-family: var(--font-monoserrat);
+      font-style: normal;
+      font-weight: normal;
+      font-size: 12px;
+      line-height: 15px;
+      color: var(--color-black);
+    }
+    &:first-child{
+      margin-bottom: 8px;
+    }
+  }
+}

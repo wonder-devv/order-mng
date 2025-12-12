@@ -1,0 +1,28 @@
+<app-header class="violet">
+  <div class="line">
+    <h3>Orders</h3>
+    <app-menu></app-menu>
+  </div>
+</app-header>
+
+<div class="wrap">
+  <ion-segment mode="ios" class="myTab" [value]="'current'" (ionChange)="historyType = $event.detail.value">
+    <ion-segment-button value="current">
+      <ion-label>Current</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="past">
+      <ion-label>Past</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+
+  <ng-container *ngIf="historyType === 'current'">
+    <app-history-item *ngFor="let item of currentOrders" [data]="item"></app-history-item>
+  </ng-container>
+
+  <ng-container *ngIf="historyType === 'past'">
+    <!--<app-history-item [data]="{status: {type: 'completed', text: 'Order completed'}}"></app-history-item>-->
+  </ng-container>
+</div>
+
+<app-tabs></app-tabs>

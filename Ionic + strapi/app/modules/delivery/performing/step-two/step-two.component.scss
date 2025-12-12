@@ -1,0 +1,80 @@
+.text{
+  font-family: var(--font-monoserrat);
+  font-style: normal; font-weight: 600;
+  font-size: 14px; line-height: 23px;
+  color: var(--color-black); margin-bottom: 14px;
+}
+ion-item{
+  z-index: 0;
+}
+h4{
+  font-family: var(--font-monoserrat);
+  font-style: normal;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 23px;
+  text-transform: uppercase;
+  color: var(--color-violet);
+  margin-bottom: 10px;
+  display: flex; align-items: center;
+  span{
+    font-family: var(--font-panton);
+    font-style: normal;
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 14px;
+    text-align: right;
+    text-transform: uppercase;
+    color: #1A1A18;
+    margin-left: auto;
+  }
+  &.price{
+    margin-bottom: 14px;
+  }
+}
+
+app-input{
+  margin-bottom: 14px; display: flex;
+}
+app-upload{
+  margin-bottom: 24px;
+}
+
+.list{
+  margin-bottom: 24px;
+  app-product-item:nth-child(3){
+    border-top: 1px solid #EFEFEF;
+  }
+}
+ion-item{
+  min-height: 22px; max-height: 22px; margin-bottom: 9px; display: flex; align-items: center;
+  background: none; --padding-start: 0; --background: none;
+  ion-checkbox{
+    margin-right: 16px;
+  }
+  ion-label{
+    font-family: var(--font-monoserrat);
+    font-style: normal;
+    font-weight: normal;
+    font-size: 12px;
+    line-height: 15px;
+    color: var(--color-black);
+    margin: 0;
+  }
+}
+
+.btn-group{
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; margin-bottom: 24px;
+  ion-button{
+    width: 100%;
+  }
+  button{
+    margin-top: 14px; border: none; outline: none; background: none;
+    font-family: var(--font-panton);
+    font-style: normal; font-weight: 600;
+    font-size: 12px; line-height: 14px;
+    text-align: center; text-transform: uppercase;
+    color: var(--color-red); min-height: 44px; display: flex; align-items: center;
+  }
+}

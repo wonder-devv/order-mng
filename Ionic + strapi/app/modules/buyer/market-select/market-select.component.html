@@ -1,0 +1,22 @@
+<app-header>
+  <div class="line">
+    <ion-back-button defaultHref="/buyer" mode="md" class="myBack" icon="assets/img/svg/back.svg"></ion-back-button>
+    <app-search></app-search>
+  </div>
+</app-header>
+
+<div class="wrap">
+
+  <h3>Please choose the market</h3>
+
+  <div class="add" routerLink="/buyer/market-add">
+    <p>Add new address <img src="assets/img/svg/plus.svg" alt="arrow"></p>
+  </div>
+
+  <ion-button class="myButton white" (click)="selectLocalMarket()">
+    I want to order from local market
+  </ion-button>
+
+  <app-market-item *ngFor="let data of marketList" [data]="data" (click)="selectMarket(data)"></app-market-item>
+
+</div>

@@ -1,0 +1,8 @@
+<a *ngIf="!!data" [routerLink]="link">
+  <img [src]="apiUrl + data.img.url" alt="category" *ngIf="data.img">
+  <p>
+    {{data.title}}
+    <span *ngIf="data.subcategories && data.subcategories.length">{{data.subcategories.length}}</span>
+  </p>
+  <img src="assets/img/svg/arrow_right.svg" alt="arrow">
+</a>

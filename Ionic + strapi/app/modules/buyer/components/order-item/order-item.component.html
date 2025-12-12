@@ -1,0 +1,18 @@
+<div class="img" [style.backgroundImage]="'url('+ apiUrl + data.poster.url +')'"></div>
+<div class="data">
+  <p>
+    {{data.title}} {{data.weight}}
+  </p>
+
+  <div class="partner-image" *ngIf="isPartnerImage && data.market"
+        [style.backgroundImage]="'url('+ apiUrl + data.market.img_logo.url +')'"></div>
+
+  <div class="line">
+    <p>{{data.price}} {{data.currency}}</p>
+    <div class="controls" *ngIf="!showOnly">
+      <span class="remove" *ngIf="count" (click)="remove()"><img src="assets/img/svg/remove.svg" alt="remove"></span>
+      <p *ngIf="count">{{count}}</p>
+      <span class="add" (click)="add()"><img src="assets/img/svg/add.svg" alt="add"></span>
+    </div>
+  </div>
+</div>

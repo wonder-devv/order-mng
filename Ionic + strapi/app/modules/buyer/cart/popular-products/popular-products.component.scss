@@ -1,0 +1,17 @@
+:host{
+  display: flex; flex-direction: column;
+}
+h4{
+  font-family: var(--font-monoserrat);
+  font-style: normal;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 23px;
+  text-transform: uppercase;
+  color: var(--color-violet);
+  margin-bottom: 14px;
+}
+
+ion-button{
+  width: 100%; max-width: 219px; margin: 25px auto 30px auto;
+}

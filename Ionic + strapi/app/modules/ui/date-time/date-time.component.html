@@ -1,0 +1,19 @@
+<div class="box" (click)="select(datePicker)">
+
+  <ion-select class="mySelect" interface="action-sheet" mode="md" #datePicker
+              [interfaceOptions]='{ backdropDismiss: false }' name="when"
+              (ionChange)="dateSelected($event.detail.value, timePicker)">
+    <ion-select-option *ngFor="let date of dates" [value]="date">{{date.label}}</ion-select-option>
+  </ion-select>
+
+  <ion-select class="mySelect" interface="action-sheet" mode="md" #timePicker
+              [interfaceOptions]='{ backdropDismiss: false }' name="when"
+              (ionChange)="timeSelected($event.detail.value)">
+    <ion-select-option *ngFor="let time of times" [value]="time">{{time | date:  'HH:mm a'}}</ion-select-option>
+  </ion-select>
+
+  <p>
+    {{value ? (value | date:  'dd/MM, HH:mm a') : 'ASAP' }}
+    <img src="assets/img/svg/arrow_right.svg" alt="arrow">
+  </p>
+</div>

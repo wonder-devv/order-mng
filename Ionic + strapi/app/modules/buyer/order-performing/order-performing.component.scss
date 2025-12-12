@@ -1,0 +1,103 @@
+:host{
+  background: var(--color-milk);
+
+  .line{
+    display: flex; width: 100%; align-items: center; justify-content: space-between;
+    app-search{
+      margin-left: 6px;
+    }
+    h3{
+      font-family: var(--font-panton);
+      font-style: normal;
+      font-weight: bold;
+      font-size: 24px;
+      line-height: 35px;
+      color: var(--color-white);
+      margin: 0 20px; width: 100%;
+    }
+  }
+
+  .wrap{
+    height: 100%; padding-top: 45px; padding-bottom: 132px;
+    p{
+      font-family: var(--font-monoserrat);
+      font-style: normal;
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 23px; margin-bottom: 14px;
+      text-transform: uppercase;
+      color: var(--color-violet);
+    }
+    .root{
+      display: flex; justify-content: space-between;
+      align-items: center; margin-bottom: 12px;
+      span{
+        font-family: var(--font-panton);
+        font-style: normal;
+        font-weight: bold;
+        font-size: 11px;
+        line-height: 18px;
+        text-align: right;
+        text-transform: uppercase;
+        color: #C9C9C9;
+      }
+      p{
+        margin-bottom: 0;
+      }
+    }
+    .img{
+      position: relative;  width: calc(100% + 48px); margin-left: -24px;
+      height: 138px; min-height: 138px; overflow: hidden; margin-bottom: 24px;
+      img{
+        position: absolute; top: 0; left: 0;
+      }
+    }
+    ul{
+      padding: 0; margin: 0 0 24px 0; list-style: none;
+      display: flex; flex-direction: column;
+      li{
+        display: flex; position: relative; align-items: center; padding-left: 33px; margin-bottom: 23px;
+        &:before{
+          content: '';  width: 13px; height: 13px; position: absolute; top: 0;
+          left: 0; background: #D3D3D3; border-radius: 13px; z-index: 1;
+        }
+        &:after{
+          content: ''; position: absolute; top: 0; left: 6px; height: 43px; width: 1px; background: #D3D3D3;
+          z-index: 0;
+        }
+        span{
+          font-family: var(--font-panton);
+          font-style: normal;
+          font-weight: 600;
+          font-size: 12px;
+          line-height: 14px;
+          text-align: center;
+          color: #C6C6C6;
+          margin-right: 21px;
+        }
+        p{
+          font-family: var(--font-monoserrat);
+          font-style: normal;
+          font-weight: normal;
+          font-size: 12px;
+          line-height: 15px;
+          color: #C6C6C6; margin-bottom: 0;
+        }
+
+        &:last-child{
+          &:after{
+            content: none;
+          }
+        }
+        &.active{
+          span, p{
+            color: var(--color-violet);
+          }
+          &:before{
+            background: var(--color-violet);
+          }
+        }
+      }
+    }
+  }
+}

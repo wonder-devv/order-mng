@@ -1,0 +1,13 @@
+<app-header class="blue">
+  <div class="line">
+    <h3>Order performing <img src="assets/img/svg/reload.svg" alt="reload"></h3>
+  </div>
+</app-header>
+
+<div class="wrap">
+  <app-client-line [dataSourse]="clientData"></app-client-line>
+
+  <router-outlet></router-outlet>
+</div>
+
+<app-tabs type="delivery"></app-tabs>

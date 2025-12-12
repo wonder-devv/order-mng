@@ -1,0 +1,59 @@
+<app-header>
+  <div class="line">
+    <ion-back-button defaultHref="/delivery" mode="md" class="myBack" icon="assets/img/svg/close-white.svg"></ion-back-button>
+    <h3>My stats</h3>
+  </div>
+</app-header>
+
+<div class="wrap">
+  <ion-segment mode="ios" class="myTab"  [value]="'week'">
+    <ion-segment-button value="week">
+      <ion-label>WEEK</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="month">
+      <ion-label>MONTH</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+  <div>
+    <p class="italic">Last week from 4.05 to 10.05</p>
+
+    <h4>Orders & Earnings</h4>
+
+    <div class="box">
+      <p class="title">Avarage: 9 orders & 57 CHF per day</p>
+
+      <div class="line">
+        <p>Orders completed</p>
+        <span>64</span>
+      </div>
+      <div class="line">
+        <p>Canceled orders</p>
+        <span class="yellow">4</span>
+      </div>
+      <div class="line">
+        <p>Earned</p>
+        <span>398.20 CHF</span>
+      </div>
+    </div>
+
+    <h4>Rates from buyers</h4>
+
+    <div class="box">
+      <p class="title">Avarage rate: 4.6</p>
+
+      <div class="line">
+        <p>Delivery on time <span>(avg.)</span></p>
+        <span class="rating">4.1 <app-rating></app-rating></span>
+      </div>
+      <div class="line">
+        <p>Correct delivery <span>(avg.)</span></p>
+        <span class="rating">4.9 <app-rating></app-rating></span>
+      </div>
+      <div class="line">
+        <p>Kindness <span>(avg.)</span></p>
+        <span class="rating">5 <app-rating></app-rating></span>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,20 @@
+.box{
+  display: flex; align-items: center; position: relative;
+  height: 40px; padding: 13px 15px 12px 15px; margin-bottom: 24px;
+  border: 1px solid var(--color-yellow); border-radius: 3px;
+  background: var(--color-white);
+  overflow: hidden;
+  >p{
+    font-family: var(--font-monoserrat);
+    font-style: normal; font-weight: normal;
+    font-size: 12px; line-height: 15px;
+    color: var(--color-black);
+    img{
+      position: absolute; top: 7px; right: 2px;
+    }
+  }
+
+  ion-select{
+    position: absolute; top: -200px; left: 0;
+  }
+}

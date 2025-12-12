@@ -1,0 +1,174 @@
+:host{
+  background: var(--color-milk);
+
+  .line{
+    display: flex; width: 100%; align-items: center;
+    justify-content: space-between;
+    h3{
+      font-family: var(--font-panton);
+      font-style: normal;
+      font-weight: bold;
+      font-size: 24px;
+      line-height: 35px;
+      color: var(--color-white);
+    }
+  }
+
+  .wrap{
+    height: 100%; padding-top: 40px; padding-bottom: 15px; display: block;
+    .title{
+      font-family: var(--font-monoserrat);
+      font-style: normal;
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 23px;
+      text-transform: uppercase;
+      color: var(--color-violet);
+      margin-bottom: 10px;
+      span{
+        font-family: var(--font-panton);
+        font-style: normal;
+        font-weight: bold;
+        font-size: 11px;
+        line-height: 18px;
+        text-transform: uppercase;
+        color: #C9C9C9;
+        margin-left: 6px;
+      }
+    }
+    .myButton{
+      margin-bottom: 10px; min-height: 44px;
+      &.mb{
+        margin-bottom: 24px;
+      }
+      &.mt{
+        margin-top: 4px;
+      }
+    }
+
+    .address{
+      position: relative; margin-bottom: 24px;
+      span{
+        position: absolute; top: 2px; right: 2px; height: calc(100% - 4px); background: white;
+        display: flex; align-items: center; padding-right: 15px; padding-left: 5px;
+        font-family: var(--font-panton);
+        font-style: normal;
+        font-weight: 600;
+        font-size: 12px;
+        line-height: 14px;
+        text-align: right;
+        text-transform: uppercase;
+        color: var(--color-violet);
+
+      }
+    }
+
+    ion-select{
+      margin-bottom: 24px;
+    }
+    ion-datetime{
+      margin-bottom: 24px;
+    }
+
+    ion-button{
+      width: 100%;
+    }
+    .long{
+      width: 100%; overflow-y: hidden; overflow-x: auto; scrollbar-width: thin !important;
+      scrollbar-color: rgba(255, 0, 0, 0) rgba(255, 255, 0, 0);
+      display: flex; min-height: 64px;
+      &::-webkit-scrollbar {
+        width: 0; background: transparent;
+      }
+      ion-segment{
+        min-width: 456px;
+      }
+      ion-label{
+        display: flex; width: auto; padding: 0 20px;
+      }
+      ion-segment-button{
+        min-height: 40px;
+      }
+    }
+
+    .products{
+      margin-bottom: 4px;
+    }
+
+    hr{
+      width: 100%; height: 1px; border-width: 1px;
+      border-color: rgba(188, 188, 188, 0.27); margin: 24px 0;
+    }
+
+    .info{
+      display: flex; flex-direction: column; width: 100%;
+      >div{
+        padding: 0 15px; width: 100%; margin-bottom: 10px; align-items: center;
+        display: flex; justify-content: space-between; min-height: 15px;
+        p{
+          font-family: var(--font-monoserrat);
+          font-style: normal;
+          font-weight: normal;
+          font-size: 12px;
+          line-height: 15px;
+          color: var(--color-black);
+        }
+        span{
+          font-family: var(--font-panton);
+          font-style: normal;
+          font-weight: 600;
+          font-size: 12px;
+          line-height: 14px;
+          text-align: right;
+          text-transform: uppercase;
+          color: #1A1A18;
+
+        }
+        &.text-i{
+          padding: 0;
+          p.yellow{
+            font-family: var(--font-panton);
+            font-style: normal;
+            font-weight: bold;
+            font-size: 14px;
+            line-height: 18px;
+            text-align: center;
+            color: var(--color-yellow);
+            margin-bottom: 10px;
+            margin-top: 15px;
+          }
+        }
+        &:nth-last-child(2){
+          margin-bottom: 24px;
+          p{
+            font-weight: 700;
+          }
+        }
+        &:last-child{
+          padding: 0; min-height: 54px;
+          ion-button{
+            width: 100%;
+          }
+          button{
+            background: none; box-shadow: none;
+            border: none; outline: none;
+            font-family: var(--font-panton);
+            font-style: normal;
+            font-weight: 600;
+            font-size: 12px;
+            line-height: 14px;
+            text-align: right;
+            text-transform: uppercase;
+            color: var(--color-red);
+            width: 40%;
+            margin-right: 10px;
+          }
+        }
+      }
+    }
+    .tips{
+      grid-template-columns: 1fr 1fr 1fr; display: grid;
+    }
+
+  }
+}

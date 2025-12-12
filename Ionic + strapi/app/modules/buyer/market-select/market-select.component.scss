@@ -1,0 +1,58 @@
+:host{
+  background: var(--color-milk);
+
+  .line{
+    display: flex; width: 100%; align-items: center;
+    justify-content: space-between;
+    app-search{margin-left: 6px;}
+  }
+
+  .wrap{
+    height: 100%; padding-top: 40px; padding-bottom: 66px;
+
+    h3{
+      font-family: var(--font-monoserrat);
+      font-style: normal; font-weight: 600;
+      font-size: 14px; line-height: 23px;
+      text-transform: lowercase; margin-bottom: 12px;
+      color: var(--color-violet);
+      &::first-letter{
+        text-transform: uppercase;
+      }
+    }
+
+    app-search{
+      margin-bottom: 12px;
+    }
+    ion-button{
+      margin-bottom: 14px;
+      img{
+        margin-left: 15px;
+      }
+    }
+
+    .add{
+      margin: 0 auto 14px auto; width: 100%; padding: 9px 0;
+      display: flex; justify-content: center; background: var(--color-white);
+      border: 1px solid #EFEFEF; border-radius: 3px;
+      p{
+        font-family: var(--font-panton);
+        color: var(--color-blue);
+        font-style: normal;
+        font-weight: 600;
+        font-size: 12px;
+        line-height: 14px;
+        text-align: center;
+        text-transform: uppercase;
+        display: flex;
+        align-items: center;
+        img{
+          margin-left: inherit; opacity: 0.8; margin-top: -1px;
+          filter: brightness(0) saturate(100%)
+          invert(13%) sepia(94%) saturate(3361%) hue-rotate(219deg) brightness(86%) contrast(107%);
+        }
+      }
+    }
+
+  }
+}

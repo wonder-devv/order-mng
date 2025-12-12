@@ -1,0 +1,26 @@
+<app-header class="red">
+  <div class="line">
+    <ion-back-button defaultHref="/profile" mode="md" class="myBack" icon="assets/img/svg/back.svg"></ion-back-button>
+    <h2>Language</h2>
+    <app-menu></app-menu>
+  </div>
+</app-header>
+
+<form (ngSubmit)="update()" class="wrap">
+  <p>Choose language</p>
+
+  <ion-radio-group value="english" [(ngModel)]="user.language" *ngIf="user && user.language" name="radio">
+    <ion-item mode="md">
+      <ion-label mode="md">English</ion-label>
+      <ion-radio slot="start" value="en" mode="md"></ion-radio>
+    </ion-item>
+
+    <ion-item mode="md">
+      <ion-label mode="md">German</ion-label>
+      <ion-radio slot="start" value="de" mode="md"></ion-radio>
+    </ion-item>
+  </ion-radio-group>
+
+  <ion-button class="myButton violet" type="submit">Save</ion-button>
+
+</form>

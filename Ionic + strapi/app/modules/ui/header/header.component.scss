@@ -1,0 +1,80 @@
+:host{
+  display: flex; min-height: 138px; padding: 24px 24px;
+  align-items: flex-start; box-sizing: border-box;
+  position: relative; flex-direction: column; z-index: 1;
+  .bg{
+    img{
+      position: absolute; top: 0; left: 0;
+      width: 100%; height: 100%; z-index: -1;
+      &:first-child{
+        width: calc(100% + 10px); left: -5px;
+        max-width: 2000px; height: calc(100% + 22px);
+      }
+      &:last-child{
+        height: calc(100% - 3px + 22px);
+      }
+    }
+  }
+  .logo {
+    margin-bottom: 25px;
+    img:last-child{ display: none; }
+  }
+}
+:host(.blue) {
+  .bg img{
+    &:first-child{
+      filter: brightness(0) saturate(100%) invert(71%) sepia(70%) saturate(2423%) hue-rotate(358deg) brightness(101%) contrast(108%);
+    }
+    &:last-child{
+      filter: brightness(0) saturate(100%) invert(11%) sepia(85%) saturate(3540%) hue-rotate(216deg) brightness(104%) contrast(111%);
+    }
+  }
+  .logo {
+    img:first-child{ display: none; }
+    img:last-child{ display: block; }
+  }
+}
+
+:host(.violet) {
+  .bg img{
+    &:first-child{
+      filter: brightness(0) saturate(100%) invert(71%) sepia(70%) saturate(2423%) hue-rotate(358deg) brightness(101%) contrast(108%);
+    }
+    &:last-child{
+      filter: brightness(0) saturate(100%) invert(19%) sepia(8%) saturate(6819%) hue-rotate(257deg) brightness(94%) contrast(91%);
+    }
+  }
+  .logo {
+    img:first-child{ display: none; }
+    img:last-child{ display: block; }
+  }
+}
+
+:host(.red) {
+  .bg img{
+    &:first-child{
+      filter: brightness(0) saturate(100%) invert(71%) sepia(70%) saturate(2423%) hue-rotate(358deg) brightness(101%) contrast(108%);
+    }
+    &:last-child{
+      filter: brightness(0) saturate(100%) invert(19%) sepia(84%) saturate(1595%) hue-rotate(339deg) brightness(105%) contrast(90%);
+    }
+  }
+  .logo {
+    img:first-child{ display: none; }
+    img:last-child{ display: block; }
+  }
+}
+
+:host(.green) {
+  .bg img{
+    &:first-child{
+      filter: brightness(0) saturate(100%) invert(71%) sepia(70%) saturate(2423%) hue-rotate(358deg) brightness(101%) contrast(108%);
+    }
+    &:last-child{
+      filter: brightness(0) saturate(100%) invert(46%) sepia(74%) saturate(428%) hue-rotate(57deg) brightness(98%) contrast(88%);    }
+  }
+  .logo {
+    img:first-child{ display: none; }
+    img:last-child{ display: block; }
+  }
+}

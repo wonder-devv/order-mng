@@ -1,0 +1,37 @@
+<app-header class="green">
+  <div class="line">
+    <ion-back-button defaultHref="/delivery" mode="md" class="myBack" icon="assets/img/svg/close-white.svg"></ion-back-button>
+    <h3>Order details</h3>
+  </div>
+</app-header>
+
+<div class="wrap">
+  <div class="root">
+    <p>№{{ idOrder }}</p>
+    <span *ngIf="deliveryTime === 'ASAP'">{{ deliveryTime }}</span>
+    <span class="deffered" *ngIf="deliveryTime !== 'ASAP'">{{ deliveryTime | date:'dd.MM.yyyy hh:mm' }}</span>
+  </div>
+
+  <!--  TODO Map  -->
+  <div class="map">
+    <img src="assets/img/map.png" alt="map">
+  </div>
+  <!-- -->
+
+  <app-status-box></app-status-box>
+
+  <h4>Order notes</h4>
+
+  <p class="box">I have milk allergy</p>
+
+  <div class="list">
+    <h4>Shopping list</h4>
+
+    <app-product-item noCheck="true" *ngFor="let item of listProduct" [ItemShop]="item"></app-product-item>
+
+  </div>
+
+  <h4 class="total">Order notes <span>{{ totalPrice | number:'1.2' }} CHF</span></h4>
+
+  <ion-button class="myButton green" routerLink="/delivery/performing">Take</ion-button>
+</div>
